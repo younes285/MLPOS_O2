@@ -1,0 +1,31 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/rag_data/prepare.py
+    deps:
+    - path: data/raw/validation-00000-of-00001.parquet
+      hash: md5
+      md5: fdc1d7f2e88a777ff5c64ebee336757b
+      size: 27452575
+    - path: source.json
+      hash: md5
+      md5: 7b47686fdd7e7ba068d3fcac739d1c1e
+      size: 556
+    - path: src/rag_data/prepare.py
+      hash: md5
+      md5: 1d441831595e2639ee5cbc740945d2b0
+      size: 12437
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: c35f9d751dae64b3be2d32d35356bcc1.dir
+      size: 38903522
+      nfiles: 4
+    - path: reports/dataset_summary.json
+      hash: md5
+      md5: c31856a565574530e6e69f9b2896785a
+      size: 1787
+    - path: reports/source_exclusions.json
+      hash: md5
+      md5: f69cd51a0ad7d399dd9d36f4579e1442
+      size: 205

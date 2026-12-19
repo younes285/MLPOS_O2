@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.uv-cache/
+.uv-python/
+.dvc-site-cache/
+.dvc-user-config/
+.dvc-system-config/

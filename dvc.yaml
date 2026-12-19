@@ -1,0 +1,14 @@
+stages:
+  prepare:
+    cmd: python src/rag_data/prepare.py
+    deps:
+      - src/rag_data/prepare.py
+      - data/raw/validation-00000-of-00001.parquet
+      - source.json
+    outs:
+      - data/processed
+      - reports/source_exclusions.json:
+          cache: false
+    metrics:
+      - reports/dataset_summary.json:
+          cache: false
