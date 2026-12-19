@@ -1,0 +1,16 @@
+{
+  "remote": "dagshub",
+  "target": "artifacts/retrieval.dvc",
+  "verified_on": "2026-12-19",
+  "explicit_remote_status": {},
+  "baseline_remote_status": {},
+  "uploaded_objects": 4,
+  "artifact_files": 3,
+  "artifact_bytes": 96339982,
+  "artifact_directory_md5": "ae10b226b7ed412f7a7c023f11aafec4.dir",
+  "collection": "hotpot_419115ab1c8f4787b4f96f848cc71201f3eb29d2bd106ee387c2af56e05cb3ba",
+  "chunks_sha256": "632a58e34333d5331d0dc30b11cdaf2482fb2831eafedc9608c90c85734f23ed",
+  "vectors_sha256": "4b4f0538ead92a60ebb4d77f334d9b037e6b6d1a7123f684ebd200f352cf8088",
+  "manifest_sha256": "46dc07f5d3952b34cc64d9cad6e9a4972529266820b59321f4e23e565b0fa7f8",
+  "pointer_lf_sha256": "7d810eebea866778995fb2acb5433efec9710d9e87ac3886ccdb90f8d48460cb"
+}

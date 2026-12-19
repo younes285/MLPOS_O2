@@ -4,10 +4,105 @@ Official GitHub repository: [younes285/MLPOS_O2](https://github.com/younes285/ML
 The local project directory and Python package retain the name `rag-ab-testing-mlops`.
 
 University project O2 will compare Classic RAG and Agentic RAG using HotpotQA.
-Only **Phase 1: dataset preparation and versioning**, including Phase 1.1 remote
-storage verification, is implemented. The 4,000-question
+Phase 1 data preparation, Phase 1.1 remote verification and Phase 2 retrieval
+infrastructure/evaluation are implemented. The 4,000-question
 candidate pool is not the final experiment sample; future power analysis will determine that size.
-No embeddings, retrieval systems, inference, serving, experimentation or monitoring are implemented.
+No answer generation, agent workflows, A/B experiments, serving or monitoring are implemented.
+
+## Phase 2 retrieval
+
+Use the Phase 1 environment and restoration commands below first. Docker Desktop
+must be running. Execute from the repository root:
+
+```powershell
+uv sync --locked
+docker compose up -d --wait --wait-timeout 180
+uv run --locked python scripts/retrieval_pipeline.py embed --batch-size 64
+uv run --locked python scripts/retrieval_pipeline.py index
+uv run --locked python scripts/retrieval_pipeline.py search --mode dense --query "Who directed the film Jaws?" --top-k 8
+uv run --locked python scripts/retrieval_pipeline.py search --mode hybrid --query "Who directed the film Jaws?" --top-k 8
+uv run --locked python scripts/retrieval_pipeline.py evaluate
+$env:O2_INTEGRATION = '1'
+uv run --locked pytest -q -p no:cacheprovider --basetemp=.dvc/tmp/pytest-phase2 --junitxml=artifacts/phase2_tests.xml
+uv run --locked python scripts/report_retrieval.py
+# After selection, this uses the shared configuration by default:
+uv run --locked python scripts/retrieval_pipeline.py search --query "Who directed the film Jaws?"
+```
+
+Model weights cache in ignored `.model-cache`; generated chunks/vectors/manifest
+in ignored `artifacts/retrieval`; Docker uses the persistent `qdrant_storage` named
+volume. Compose images are pinned by version and verified image digest.
+Qdrant listens only on localhost:6333. The readiness companion checks
+`/readyz`; `docker compose up --wait` waits for it. No credentials are needed for
+this loopback development service. Use `docker compose stop` to stop while retaining data.
+
+`configs/retrieval.json` pins BGE revision, dimensions, token budget, batch size,
+query instruction and candidate/fusion settings. Deterministic sentence windows
+preserve document IDs and sentence indices; oversized sentences use character-preserving
+word/character fragments. Every embedding input includes titles and is checked against
+the tokenizer limit; no silent truncation. Embeddings are unit normalized. PyTorch
+performs a CUDA allocation check and records the actual runtime/device; otherwise
+CPU fallback and reason are recorded. No evaluation annotations enter embedding inputs.
+
+The artifact manifest binds collection name to corpus/config/chunk/vector hashes.
+Embedding-configuration or artifact mismatches are rejected. Candidate counts,
+query instruction and RRF settings can change without regenerating document vectors;
+the evaluation report records the actual retrieval parameters. UUIDv5 point IDs make upserts
+idempotent; indexing verifies count and all chunk mappings and repeats upserts.
+Original-document grouping prevents repeated chunks from consuming retrieval ranks.
+R1 requests top-K cosine dense groups directly. R2 requests the configured dense
+and BM25 candidate pools, then fuses their document ranks with RRF.
+BM25 tokenization is lowercase Unicode word tokens without stemming/stopword removal.
+Both modes use the full global corpus. `Retriever.search(query, top_k=8)` returns
+document IDs, titles, text, ranks, scores and metadata, rejects invalid inputs and
+overlong queries, and raises `RetrievalError` on embedding/service failure.
+
+Evaluation reads only the 50 development questions. Each mode has three warmups;
+mode execution order alternates per question. A top-10 search supplies unique-document
+prefixes for K=3/5/8/10, so latency is shared across K for a given query/mode and
+includes embedding, network search and fusion but excludes model/BM25 initialization.
+Precision uses denominator K (including when fewer than K results exist), recall uses
+unique required document IDs, MRR uses first relevant rank within K, and all-support
+hit requires every supporting document. Report overall, bridge and comparison means;
+latency p95 uses NumPy linear percentile. This is a single-pass development benchmark,
+not a final end-to-end RAG experiment. Neither pilot nor candidate-pool questions
+are opened by evaluation. Structured JSON is retained for later MLflow integration;
+no existing MLflow service is assumed. R3 is optional and has not been implemented.
+`report_retrieval.py` produces the comparison report and versioned provisional
+selection only when evaluation results and a full test report without skips exist.
+Without `O2_INTEGRATION=1`, the three populated-collection tests are intentionally skipped.
+
+The measured provisional selection is **hybrid K=8**: Recall 0.89, Precision 0.2225,
+MRR 0.9207, all-support hit 0.78, mean latency 344.65 ms and p95 457.53 ms.
+Dense K=8 is much faster (40.46 ms mean), with Recall 0.87, MRR 0.97 and
+all-support hit 0.74. Hybrid gains two complete-support questions out of 50 at
+about 304 ms additional retrieval latency, while reducing early-rank MRR.
+This choice prioritizes complete multihop support and is provisional; it is not
+evidence of a statistically established general advantage. All K values and
+bridge/comparison slices are in [the Phase 2 report](reports/phase2_retrieval.md).
+
+The populated collection has 39,449 vectors from 39,369 documents, dimension 384,
+and zero input truncations. Qdrant currently reports zero HNSW-accelerated vectors
+under its default thresholds; the complete stored collection is searched using
+plain cosine scanning. The portable pinned Windows PyTorch build is CPU-only;
+the actual run used eight CPU threads, with physical GPU detection recorded separately.
+Optional reranking is omitted to bound this CPU run and initial download costs.
+
+Embedding artifacts are tracked by `artifacts/retrieval.dvc` (96,339,982 bytes,
+three files); model weights remain an ignored, revision-pinned download cache.
+After generating or restoring artifacts, explicitly check their DVC target:
+
+```powershell
+uv run --locked dvc add artifacts/retrieval
+uv run --locked dvc push artifacts/retrieval.dvc --remote dagshub
+uv run --locked dvc status artifacts/retrieval.dvc --cloud --remote dagshub
+# Fresh checkout: restore baseline data plus the embedding artifacts.
+uv run --locked dvc pull data/raw.dvc dvc.yaml artifacts/retrieval.dvc --remote dagshub
+uv run --locked python scripts/retrieval_pipeline.py index
+```
+
+Explicit targets avoid missing an untracked pointer during initial DVC discovery.
+Qdrant storage is regenerated from the versioned vectors rather than committed.
 
 ## Reproduce Phase 1
 

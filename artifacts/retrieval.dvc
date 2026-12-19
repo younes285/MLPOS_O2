@@ -1,0 +1,6 @@
+outs:
+- md5: ae10b226b7ed412f7a7c023f11aafec4.dir
+  size: 96339982
+  nfiles: 3
+  hash: md5
+  path: retrieval

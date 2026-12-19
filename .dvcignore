@@ -7,3 +7,5 @@ __pycache__/
 .dvc-site-cache/
 .dvc-user-config/
 .dvc-system-config/
+.model-cache/
+.docker-local/

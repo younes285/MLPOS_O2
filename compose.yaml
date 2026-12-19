@@ -1,0 +1,20 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.13.4@sha256:318c11b72aaab96b36e9662ad244de3cabd0653a1b942d4e8191f18296c81af0
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+  readiness:
+    image: curlimages/curl:8.12.1@sha256:94e9e444bcba979c2ea12e27ae39bee4cd10bc7041a472c4727a558e213744e6
+    entrypoint: ["sh", "-c", "sleep infinity"]
+    depends_on:
+      - qdrant
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://qdrant:6333/readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+volumes:
+  qdrant_storage:

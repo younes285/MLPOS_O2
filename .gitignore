@@ -14,3 +14,7 @@ __pycache__/
 !.env.example
 .aws/
 *.pem
+/artifacts/*
+!/artifacts/*.dvc
+/.model-cache/
+/.docker-local/

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "provisional": true,
+  "mode": "hybrid",
+  "top_k": 8,
+  "dataset_sha256": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+  "collection": "hotpot_419115ab1c8f4787b4f96f848cc71201f3eb29d2bd106ee387c2af56e05cb3ba",
+  "config": {
+    "schema_version": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimension": 384,
+    "max_tokens": 512,
+    "batch_size": 64,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "dense_candidates": 100,
+    "bm25_candidates": 100,
+    "rrf_constant": 60,
+    "seed": 42,
+    "chunking": "greedy_sentence_windows_v1_no_overlap_token_safe"
+  },
+  "corpus_sha256": "f19026ff240181334d7bc35398a9a163b2b943e3840608c5570f3617d4ee4b17",
+  "selection_rule": "Within 1 development question (0.02) of best all-support hit, then within 0.02 of best eligible recall, then lowest mean latency and smallest K",
+  "measured_metrics": {
+    "mode": "hybrid",
+    "k": 8,
+    "slice": "all",
+    "n": 50,
+    "recall": 0.89,
+    "precision": 0.2225,
+    "mrr": 0.9206666666666666,
+    "all_support_hit": 0.78,
+    "mean_latency_ms": 344.647348000035,
+    "median_latency_ms": 347.49120000014955,
+    "p95_latency_ms": 457.5289399997018
+  }
+}
