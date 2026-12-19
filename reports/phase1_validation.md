@@ -71,3 +71,21 @@ Raw and individual output fingerprints are recorded in `dataset_summary.json`.
 - A document means a paragraph, not a full Wikipedia article.
 - DVC cache is local. No project remote, upload or remote Git repository was created.
 - Final experimental sample sizing remains for a future approved phase.
+
+## Official repository publication preparation
+
+The official existing repository is https://github.com/younes285/MLPOS_O2.git.
+On 2026-12-19, `git ls-remote --symref ... HEAD` and `git ls-remote --heads ...`
+both succeeded with no refs. Configured that repository as `origin` and renamed
+the local branch to `main`, retaining the existing validated local commit.
+No new remote repository was created and no unrelated remote history was overwritten.
+
+Added root ignore rules for the user-requested local project records and common
+secret files. Verified the local records are ignored and absent from the tracked
+file list; their contents are not included in this public report.
+
+Before publication, `uv run --locked pytest -q` passed all 22 tests in 0.34s.
+`dvc repro --force` reran the full preparation stage successfully with unchanged
+dataset statistics and SHA-256 fingerprints. Raw and processed data remain in DVC,
+and no project DVC remote is configured. Only code, dependency locks, documentation,
+provenance, small reports and DVC pointers/locks are intended for GitHub publication.

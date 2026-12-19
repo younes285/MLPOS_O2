@@ -7,3 +7,10 @@ __pycache__/
 .dvc-site-cache/
 .dvc-user-config/
 .dvc-system-config/
+/AGENTS.md
+/MEMORY.md
+.env
+.env.*
+!.env.example
+.aws/
+*.pem

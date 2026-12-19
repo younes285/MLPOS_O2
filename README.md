@@ -1,5 +1,8 @@
 # rag-ab-testing-mlops
 
+Official GitHub repository: [younes285/MLPOS_O2](https://github.com/younes285/MLPOS_O2).
+The local project directory and Python package retain the name `rag-ab-testing-mlops`.
+
 University project O2 will compare Classic RAG and Agentic RAG using HotpotQA.
 Only **Phase 1: dataset preparation and versioning** is implemented. The 4,000-question
 candidate pool is not the final experiment sample; future power analysis will determine that size.
