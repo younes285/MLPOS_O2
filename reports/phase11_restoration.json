@@ -1,0 +1,37 @@
+{
+  "phase": "1.1",
+  "verified_on": "2026-12-19",
+  "command": "python scripts/verify_dvc_restore.py --remote dagshub",
+  "remote": "dagshub",
+  "remote_url": "https://dagshub.com/younes285/MLPOS_O2.dvc",
+  "remote_synchronized": true,
+  "empty_cache_restore": true,
+  "restored_pipeline_up_to_date": true,
+  "temporary_restore_removed": true,
+  "fingerprints_match": true,
+  "files_verified": 5,
+  "dataset_sha256": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+  "questions": 4200,
+  "corpus_documents": 39369,
+  "supporting_coverage": {
+    "supporting_facts": 10194,
+    "available_supporting_facts": 10194,
+    "coverage": 1.0
+  },
+  "pytest": {
+    "command": "uv run --locked pytest -q",
+    "passed": 22,
+    "failed": 0,
+    "duration_seconds": 0.79
+  },
+  "credentials": {
+    "local_config_ignored": true,
+    "public_config_has_only_default_remote_and_endpoint": true,
+    "configured_secret_values_absent_from_publication_files_and_existing_git_objects": true
+  },
+  "limitations": [
+    "Unattended verification requires locally provisioned DagsHub authentication.",
+    "Synchronization covers current DVC pointers and outputs, not unrelated remote objects or all historical versions.",
+    "Phase 2 remains unstarted."
+  ]
+}

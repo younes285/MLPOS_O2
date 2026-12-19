@@ -4,7 +4,8 @@ Official GitHub repository: [younes285/MLPOS_O2](https://github.com/younes285/ML
 The local project directory and Python package retain the name `rag-ab-testing-mlops`.
 
 University project O2 will compare Classic RAG and Agentic RAG using HotpotQA.
-Only **Phase 1: dataset preparation and versioning** is implemented. The 4,000-question
+Only **Phase 1: dataset preparation and versioning**, including Phase 1.1 remote
+storage verification, is implemented. The 4,000-question
 candidate pool is not the final experiment sample; future power analysis will determine that size.
 No embeddings, retrieval systems, inference, serving, experimentation or monitoring are implemented.
 
@@ -31,13 +32,57 @@ uv run --locked dvc repro
 uv run --locked dvc status
 ```
 
-DVC is already initialized in this repository. To restore data on another machine,
-configure an appropriate DVC remote and use `uv run --locked dvc pull`, or download
-the pinned source and regenerate using the commands above. No remote is assumed or configured.
+DVC is initialized with default remote `dagshub` at
+`https://dagshub.com/younes285/MLPOS_O2.dvc`. To restore data on another machine,
+use the commands below, or download the pinned source and regenerate as above.
 `dvc repro --force` reruns the complete preprocessing stage using the local preserved raw file.
 The DVC configuration directories above isolate this project from inherited machine/user
-remotes. During verification an unrelated global DagsHub remote was discovered; no data
-was sent to it. The repository itself defines no remote.
+remotes. During Phase 1 an unrelated global DagsHub remote was discovered; it is not
+used. Phase 1.1 uses the explicitly configured project remote `dagshub`.
+
+## Phase 1.1: restore from DagsHub
+
+After cloning the GitHub repository, set the workspace-local environment variables
+above and run `uv sync --locked`. The committed `.dvc/config` contains only the
+remote name and endpoint. Authentication belongs in ignored `.dvc/config.local`,
+never in `.dvc/config`, a committed URL, source code, reports or shell history.
+For an interactive restore, configure Basic authentication locally and request a
+hidden password prompt (enter your DagsHub access token when prompted):
+
+```powershell
+uv run --locked dvc remote modify --local dagshub auth basic
+uv run --locked dvc remote modify --local dagshub user YOUR_DAGSHUB_USERNAME
+uv run --locked dvc remote modify --local dagshub ask_password true
+uv run --locked dvc pull --remote dagshub
+uv run --locked dvc status
+uv run --locked dvc status --cloud --remote dagshub
+```
+
+For unattended verification, provision credentials in `.dvc/config.local` through
+your local credential setup. Do not commit that file or put a literal token into
+a command. Existing local authentication is preserved by these project changes.
+
+```powershell
+git check-ignore -v .dvc/config.local AGENTS.md MEMORY.md
+uv run --locked python scripts/verify_dvc_restore.py --remote dagshub
+```
+
+The verification script checks local/remote synchronization, then creates an ignored
+temporary workspace under `.dvc/tmp` containing only metadata, code and local
+authentication. It downloads the datasets into an independent initially empty cache,
+checks all five raw/processed SHA-256 fingerprints and the combined fingerprint,
+validates split/corpus/support mappings, and confirms restored local/cloud DVC status.
+It does not copy existing dataset files/cache or regenerate the dataset as a substitute
+for downloading. The temporary workspace, cache and credential copy are removed on exit.
+The original working data and cache are preserved. DVC error output is withheld by
+the script to prevent accidental credential disclosure; failures return a nonzero exit.
+
+Verified on 2026-12-19: local/remote synchronization and independent empty-cache
+restoration passed; all five dataset files and the combined SHA-256 fingerprint
+matched. Restored data contains 4,200 questions, 39,369 corpus documents and
+10,194/10,194 available supporting facts. All 22 tests passed. The ignored temporary
+workspace was removed, and credential-value checks found no configured secrets in
+publication files or existing Git objects. See [restoration evidence](reports/phase11_restoration.json).
 
 ## Source and attribution
 
@@ -97,7 +142,8 @@ deduplication counts, supporting coverage, artifact SHA-256 fingerprints and a c
 dataset fingerprint. JSON serialization is canonical, sorted, UTF-8 with a final newline.
 `source.json`, code, tests, `uv.lock`, DVC pointers and summary belong in Git;
 raw and processed datasets belong in DVC. DVC uses its own content hashes in addition
-to the SHA-256 dataset fingerprints. No credentials or remote storage are configured.
+to the SHA-256 dataset fingerprints. DagsHub stores the DVC data; credentials remain
+local in ignored `.dvc/config.local`. GitHub stores configuration, pointers and reports.
 
 ## Verified dataset statistics
 
