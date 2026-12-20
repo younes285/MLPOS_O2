@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: O2
+    folder: O2
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

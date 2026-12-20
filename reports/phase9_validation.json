@@ -1,0 +1,32 @@
+{
+  "tests": {
+    "tests": 214,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "targeted_tests_passed": 6,
+  "full_suite_seconds": 104.89,
+  "warnings": [
+    "Existing httpx TestClient deprecation",
+    "Local Qdrant fixture payload-index warning",
+    "Host pytest cache permissions; test results unaffected"
+  ],
+  "historical_artifacts_hash_verified": 6528,
+  "frozen_execution_sources_unchanged": true,
+  "shared_pipeline_prompt_configuration_hashes_verified": 27,
+  "dataset_and_embedding_fingerprints_unchanged": true,
+  "monitoring_smoke_passed": true,
+  "full_test_xml": "reports/phase9_tests.xml",
+  "full_test_xml_sha256": "48eaada83da5ff868ce7cde19c6557a321a5dea4f96914d65ebf381a61997142",
+  "credentials_or_secrets_detected": false,
+  "reviewed_publication_files": 87,
+  "phase8_staged_files": 69,
+  "phase9_not_staged": true,
+  "new_experiment_requests": 0,
+  "outcome_significance_tests_performed": false,
+  "commits_or_pushes_performed": false,
+  "approval_required_before_commit_or_push": true,
+  "phase8_cloud_verification": "pending_existing_upload",
+  "phase8_fully_published": false
+}

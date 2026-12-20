@@ -1,0 +1,427 @@
+{
+  "experiment_id": "o2_rag_ab_v2",
+  "evidence": "descriptive_only",
+  "confirmatory_inference_valid": false,
+  "reason": "Original resource abort and amended replication; latest authorized analysis retains descriptive-only status under the frozen SAP.",
+  "decision": "Keep_A",
+  "decision_kind": "operational_default_not_statistical_superiority",
+  "decision_rule": "No established meaningful B improvement, violated guardrails or unacceptable cost. Inconclusive/invalid results retain A operationally pending more evidence; failure to establish superiority is not equivalence or proof A is better.",
+  "primary_p_value": null,
+  "outcome_significance_tests_performed": false,
+  "formal_guardrail_status": "INCONCLUSIVE",
+  "formal_guardrail_reason": "No confidence-bound tests performed; descriptive evidence cannot authorize shipping.",
+  "arms": {
+    "A": {
+      "assigned": 2072,
+      "completed": 2072,
+      "resolved": 864,
+      "resolution_rate": 0.416988416988417,
+      "exact_match": 0.3783783783783784,
+      "mean_f1": 0.48376164075571687,
+      "refusal_rate": 0.09218146718146718,
+      "invalid_output_rate": 0.0014478764478764478,
+      "error_rate": 0.0,
+      "mean_latency_ms": 1098.1182679054157,
+      "median_latency_ms": 1077.050250000184,
+      "p95_latency_ms": 1409.7047000001567,
+      "mean_total_tokens": 1399.7084942084941,
+      "observed_mean_total_tokens": 1399.7084942084941,
+      "total_tokens": 2900196,
+      "token_telemetry_n": 2072,
+      "complete_token_telemetry_n": 2072,
+      "tokens_are_lower_bound": false,
+      "tokens_per_resolved": 3356.7083333333335,
+      "seconds_per_resolved": 2.6334502906250257,
+      "termination_reasons": {
+        "answered": 1878,
+        "refused": 191,
+        "invalid_output": 3
+      },
+      "budget_violations": 0,
+      "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+      "input_tokens": {
+        "observed_total": 2844700,
+        "reported_n": 2072,
+        "lower_bound": false
+      },
+      "output_tokens": {
+        "observed_total": 55496,
+        "reported_n": 2072,
+        "lower_bound": false
+      },
+      "retrieval_calls": {
+        "observed_total": 2072,
+        "reported_n": 2072,
+        "lower_bound": false
+      },
+      "llm_calls": {
+        "observed_total": 2072,
+        "reported_n": 2072,
+        "lower_bound": false
+      }
+    },
+    "B": {
+      "assigned": 1928,
+      "completed": 1928,
+      "resolved": 790,
+      "resolution_rate": 0.40975103734439833,
+      "exact_match": 0.3729253112033195,
+      "mean_f1": 0.4805494108759963,
+      "refusal_rate": 0.0036307053941908715,
+      "invalid_output_rate": 0.006742738589211619,
+      "error_rate": 0.0,
+      "mean_latency_ms": 2266.601936047725,
+      "median_latency_ms": 2111.152299999958,
+      "p95_latency_ms": 3624.6186299998267,
+      "mean_total_tokens": 4394.463174273859,
+      "observed_mean_total_tokens": 4394.463174273859,
+      "total_tokens": 8472525,
+      "token_telemetry_n": 1928,
+      "complete_token_telemetry_n": 1928,
+      "tokens_are_lower_bound": false,
+      "tokens_per_resolved": 10724.715189873417,
+      "seconds_per_resolved": 5.531656370506347,
+      "termination_reasons": {
+        "final_answer": 1908,
+        "insufficient_evidence": 7,
+        "llm_call_limit": 13
+      },
+      "budget_violations": 0,
+      "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+      "input_tokens": {
+        "observed_total": 8310215,
+        "reported_n": 1928,
+        "lower_bound": false
+      },
+      "output_tokens": {
+        "observed_total": 162310,
+        "reported_n": 1928,
+        "lower_bound": false
+      },
+      "retrieval_calls": {
+        "observed_total": 3112,
+        "reported_n": 1928,
+        "lower_bound": false
+      },
+      "llm_calls": {
+        "observed_total": 6491,
+        "reported_n": 1928,
+        "lower_bound": false
+      }
+    }
+  },
+  "question_types": {
+    "A": {
+      "bridge": {
+        "assigned": 1646,
+        "completed": 1646,
+        "resolved": 645,
+        "resolution_rate": 0.39185905224787365,
+        "exact_match": 0.3487241798298906,
+        "mean_f1": 0.4627200604136019,
+        "refusal_rate": 0.07897934386391252,
+        "invalid_output_rate": 0.0018226002430133657,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1125.2577521871308,
+        "median_latency_ms": 1102.412550000281,
+        "p95_latency_ms": 1428.2110999999986,
+        "mean_total_tokens": 1427.3207776427703,
+        "observed_mean_total_tokens": 1427.3207776427703,
+        "total_tokens": 2349370,
+        "token_telemetry_n": 1646,
+        "complete_token_telemetry_n": 1646,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 3642.4341085271317,
+        "seconds_per_resolved": 2.871588000155071,
+        "termination_reasons": {
+          "answered": 1513,
+          "refused": 130,
+          "invalid_output": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 2305121,
+          "reported_n": 1646,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 44249,
+          "reported_n": 1646,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 1646,
+          "reported_n": 1646,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 1646,
+          "reported_n": 1646,
+          "lower_bound": false
+        }
+      },
+      "comparison": {
+        "assigned": 426,
+        "completed": 426,
+        "resolved": 219,
+        "resolution_rate": 0.5140845070422535,
+        "exact_match": 0.49295774647887325,
+        "mean_f1": 0.5650631460212632,
+        "refusal_rate": 0.1431924882629108,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 993.2553779342811,
+        "median_latency_ms": 979.3389000003572,
+        "p95_latency_ms": 1218.4687000005852,
+        "mean_total_tokens": 1293.018779342723,
+        "observed_mean_total_tokens": 1293.018779342723,
+        "total_tokens": 550826,
+        "token_telemetry_n": 426,
+        "complete_token_telemetry_n": 426,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 2515.187214611872,
+        "seconds_per_resolved": 1.9320858036529838,
+        "termination_reasons": {
+          "answered": 365,
+          "refused": 61
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 539579,
+          "reported_n": 426,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 11247,
+          "reported_n": 426,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 426,
+          "reported_n": 426,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 426,
+          "reported_n": 426,
+          "lower_bound": false
+        }
+      }
+    },
+    "B": {
+      "bridge": {
+        "assigned": 1550,
+        "completed": 1550,
+        "resolved": 574,
+        "resolution_rate": 0.37032258064516127,
+        "exact_match": 0.3335483870967742,
+        "mean_f1": 0.4459793281499057,
+        "refusal_rate": 0.001935483870967742,
+        "invalid_output_rate": 0.0064516129032258064,
+        "error_rate": 0.0,
+        "mean_latency_ms": 2276.414766258077,
+        "median_latency_ms": 2117.602650000208,
+        "p95_latency_ms": 3635.0611849999264,
+        "mean_total_tokens": 4444.381290322581,
+        "observed_mean_total_tokens": 4444.381290322581,
+        "total_tokens": 6888791,
+        "token_telemetry_n": 1550,
+        "complete_token_telemetry_n": 1550,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 12001.378048780487,
+        "seconds_per_resolved": 6.147113044773565,
+        "termination_reasons": {
+          "final_answer": 1537,
+          "llm_call_limit": 10,
+          "insufficient_evidence": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 6758191,
+          "reported_n": 1550,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 130600,
+          "reported_n": 1550,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 2488,
+          "reported_n": 1550,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 5202,
+          "reported_n": 1550,
+          "lower_bound": false
+        }
+      },
+      "comparison": {
+        "assigned": 378,
+        "completed": 378,
+        "resolved": 216,
+        "resolution_rate": 0.5714285714285714,
+        "exact_match": 0.5343915343915344,
+        "mean_f1": 0.6223050411020338,
+        "refusal_rate": 0.010582010582010581,
+        "invalid_output_rate": 0.007936507936507936,
+        "error_rate": 0.0,
+        "mean_latency_ms": 2226.3641402116223,
+        "median_latency_ms": 2098.3480000002146,
+        "p95_latency_ms": 3467.9393550000436,
+        "mean_total_tokens": 4189.772486772486,
+        "observed_mean_total_tokens": 4189.772486772486,
+        "total_tokens": 1583734,
+        "token_telemetry_n": 378,
+        "complete_token_telemetry_n": 378,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 7332.101851851852,
+        "seconds_per_resolved": 3.89613724537034,
+        "termination_reasons": {
+          "final_answer": 371,
+          "insufficient_evidence": 4,
+          "llm_call_limit": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 1552024,
+          "reported_n": 378,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 31710,
+          "reported_n": 378,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 624,
+          "reported_n": 378,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 1289,
+          "reported_n": 378,
+          "lower_bound": false
+        }
+      }
+    }
+  },
+  "differences": {
+    "resolution_percentage_points": -0.723737964401866,
+    "mean_latency_ratio": 2.064078161973492,
+    "mean_tokens_ratio": 3.1395559807321427,
+    "tokens_per_resolution_ratio": 3.195009552475292,
+    "seconds_per_resolution_ratio": 2.1005357079261437
+  },
+  "guardrail_point_estimates": {
+    "all": {
+      "B_p95_latency_ms": {
+        "observed": 3624.6186299998267,
+        "frozen_limit": 5000,
+        "point_estimate_exceeds_limit": false
+      },
+      "p95_latency_ratio": {
+        "observed": 2.5711900017070413,
+        "frozen_limit": 2.0,
+        "point_estimate_exceeds_limit": true
+      },
+      "B_mean_tokens": {
+        "observed": 4394.463174273859,
+        "frozen_limit": 3000,
+        "point_estimate_exceeds_limit": true
+      },
+      "mean_token_ratio": {
+        "observed": 3.1395559807321427,
+        "frozen_limit": 2.0,
+        "point_estimate_exceeds_limit": true
+      },
+      "B_operational_error_rate": {
+        "observed": 0.0,
+        "frozen_limit": 0.01,
+        "point_estimate_exceeds_limit": false
+      },
+      "operational_error_difference": {
+        "observed": 0.0,
+        "frozen_limit": 0.01,
+        "point_estimate_exceeds_limit": false
+      }
+    },
+    "bridge": {
+      "B_p95_latency_ms": {
+        "observed": 3635.0611849999264,
+        "frozen_limit": 5000,
+        "point_estimate_exceeds_limit": false
+      },
+      "p95_latency_ratio": {
+        "observed": 2.545184801462424,
+        "frozen_limit": 2.0,
+        "point_estimate_exceeds_limit": true
+      },
+      "B_mean_tokens": {
+        "observed": 4444.381290322581,
+        "frozen_limit": 3000,
+        "point_estimate_exceeds_limit": true
+      },
+      "mean_token_ratio": {
+        "observed": 3.1137928908051813,
+        "frozen_limit": 2.0,
+        "point_estimate_exceeds_limit": true
+      },
+      "B_operational_error_rate": {
+        "observed": 0.0,
+        "frozen_limit": 0.01,
+        "point_estimate_exceeds_limit": false
+      },
+      "operational_error_difference": {
+        "observed": 0.0,
+        "frozen_limit": 0.01,
+        "point_estimate_exceeds_limit": false
+      }
+    },
+    "comparison": {
+      "B_p95_latency_ms": {
+        "observed": 3467.9393550000436,
+        "frozen_limit": 5000,
+        "point_estimate_exceeds_limit": false
+      },
+      "p95_latency_ratio": {
+        "observed": 2.8461456211377265,
+        "frozen_limit": 2.0,
+        "point_estimate_exceeds_limit": true
+      },
+      "B_mean_tokens": {
+        "observed": 4189.772486772486,
+        "frozen_limit": 3000,
+        "point_estimate_exceeds_limit": true
+      },
+      "mean_token_ratio": {
+        "observed": 3.2403028894153127,
+        "frozen_limit": 2.0,
+        "point_estimate_exceeds_limit": true
+      },
+      "B_operational_error_rate": {
+        "observed": 0.0,
+        "frozen_limit": 0.01,
+        "point_estimate_exceeds_limit": false
+      },
+      "operational_error_difference": {
+        "observed": 0.0,
+        "frozen_limit": 0.01,
+        "point_estimate_exceeds_limit": false
+      }
+    }
+  },
+  "no_new_experimental_data": true,
+  "prior_70_results_excluded": true,
+  "untouched_holdout": false,
+  "source_sha256": {
+    "reports/phase8_v2_summary.json": "66ace039b405b067d4eaae5dbe9bdc912d6f6e437626f143d695ebab12127660",
+    "configs/ab_experiment.yaml": "6f7520f815b6df0f67211f265883416e9981b27ef1a69c9956df2c8b20307a2b",
+    "reports/phase6_statistical_analysis_plan.json": "3efb3e86d6661baa2e6e1653b4d76cf48e7ad6d400868113672b3c2f955e6a44"
+  }
+}

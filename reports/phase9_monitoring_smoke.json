@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "dashboard_uid": "o2-final",
+  "panels": 7,
+  "historical_samples": {
+    "requests": {
+      "A": 2072.0,
+      "B": 1928.0
+    },
+    "resolution_rate": {
+      "A": 0.416988416988417,
+      "B": 0.40975103734439833
+    },
+    "latency_mean_ms": {
+      "A": 1098.1182679054157,
+      "B": 2266.601936047725
+    },
+    "latency_p95_ms": {
+      "A": 1409.7047000001567,
+      "B": 3624.6186299998267
+    },
+    "tokens_mean": {
+      "A": 1399.7084942084941,
+      "B": 4394.463174273859
+    },
+    "operational_error_rate": {
+      "A": 0.0,
+      "B": 0.0
+    }
+  },
+  "live_health": {
+    "api": 0,
+    "ollama": 1,
+    "qdrant": 1
+  },
+  "no_model_or_retrieval_calls": true,
+  "historical_and_live_separated": true,
+  "images": "reused_local_digest_pinned",
+  "api_intentionally_stopped_after_phase8": true
+}

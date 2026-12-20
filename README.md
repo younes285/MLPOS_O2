@@ -11,7 +11,7 @@ final sample at 4,000 questions; Phase 8 version 2 has completed that full exper
 The paired development comparison is separate from the later randomized A/B experiment.
 Phase 7 adds validated local API serving, sticky assignment and persistent answer caching.
 Phase 7 is published. Phase 8 execution and descriptive evaluation are complete;
-final outcome significance analysis and monitoring remain deferred. Stop after Phase 8.
+Phase 9 adds descriptive final analysis and mandatory monitoring; publication awaits verification and approval.
 
 ## Phase 8 completed experiment
 
@@ -35,7 +35,7 @@ The first host-context test failure and its correction are retained in the repor
 The separate 100-question replay consumed zero new model tokens/calls and is excluded
 from the primary sample. The final SRM allocation check found no anomaly at the
 preplanned .001 threshold. No final outcome hypothesis test or deployment recommendation
-has been performed; satisfaction is an EM/F1 proxy, not human feedback.
+was performed in Phase 8. Phase 9 retains descriptive-only analysis and recommends A operationally; satisfaction is an EM/F1 proxy, not human feedback.
 
 The original 70-question RAM-aborted run remains preserved. The user approved a fresh
 4,000-question replication and a shared **512 MiB backend RAM prompt-cache cap** before
@@ -82,7 +82,7 @@ local memory and credentials stay ignored; share reviewed snapshots through DVC.
 Historical authorization is recorded in `configs/phase78_authorization.json`.
 The later explicit Phase 8 approvals and the capped-runtime amendment are recorded
 in `configs/recovery_v2.json`, `configs/backend_memory_v2.json` and the Phase 8 reports.
-Any further experiment requires a new instruction; do not start Phase 9.
+Any further experiment requires a new instruction. Phase 9 uses existing results only.
 
 ## Phase 6 proposed experiment design and power analysis
 
@@ -538,3 +538,31 @@ to available original sentences: 100% coverage. Split IDs are disjoint.
 The combined SHA-256 fingerprint is
 `5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843`.
 Per-file fingerprints are in the summary report.
+
+## Final analysis and monitoring (Phase 9)
+
+See [the final report](reports/phase9_final_report.md) for the architecture,
+full comparison, statistical limitations, operational decision and demonstration.
+The completed experiment is descriptive-only under the current analysis protocol.
+Keep Classic RAG as the operational default; no statistical superiority or
+selective-deployment claim is made. B used 3.14x mean tokens and 2.06x mean latency,
+with resolution 0.724 percentage points lower. Frozen guardrails remain unchanged.
+
+Prometheus and one Grafana dashboard distinguish historical experiment metrics
+from live service health. Cached, digest-pinned images are reused without builds.
+The API remains intentionally stopped; monitoring never invokes generation.
+
+```powershell
+# Terminal 1
+uv run --locked python scripts/monitor.py
+# Terminal 2
+$env:O2_GRAFANA_ADMIN_PASSWORD = [guid]::NewGuid().ToString('N')
+docker compose -f compose.yaml -f compose.monitoring.yaml up -d --no-build --pull never prometheus grafana
+uv run --locked python scripts/smoke_monitoring.py
+uv run --locked python scripts/final_analysis.py
+# Open http://127.0.0.1:3000/d/o2-final or http://127.0.0.1:9090
+```
+
+Phase 8 synchronization/publication is tracked separately; no publication is
+claimed before cloud verification and remote HEAD confirmation. Phase 8 and 9
+commits require explicit approval and remain separate.

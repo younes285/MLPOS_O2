@@ -1,0 +1,15 @@
+{
+  "uid": "o2-final", "title": "O2: Historical experiment and live service health",
+  "schemaVersion": 39, "version": 1, "editable": false, "refresh": "15s",
+  "time": {"from": "now-15m", "to": "now"}, "tags": ["O2", "descriptive-only"],
+  "description": "Frozen Phase 8 results are historical gauges, not live traffic. Threshold colors show point limits, not formal guardrail tests. Live panel probes health endpoints only, without inference.",
+  "panels": [
+    {"id":1,"title":"Historical assigned questions (A/B)","type":"stat","datasource":{"type":"prometheus","uid":"o2-prometheus"},"gridPos":{"x":0,"y":0,"w":12,"h":5},"targets":[{"refId":"A","expr":"o2_historical_requests{population=\"all\"}","instant":true,"legendFormat":"{{variant}}"}]},
+    {"id":2,"title":"Historical resolution rate","type":"stat","datasource":{"type":"prometheus","uid":"o2-prometheus"},"gridPos":{"x":12,"y":0,"w":12,"h":5},"targets":[{"refId":"A","expr":"o2_historical_resolution_rate{population=\"all\"}","instant":true,"legendFormat":"{{variant}}"}],"fieldConfig":{"defaults":{"unit":"percentunit"},"overrides":[]}},
+    {"id":3,"title":"Historical mean latency (ms)","type":"stat","datasource":{"type":"prometheus","uid":"o2-prometheus"},"gridPos":{"x":0,"y":5,"w":12,"h":5},"targets":[{"refId":"A","expr":"o2_historical_latency_mean_ms{population=\"all\"}","instant":true,"legendFormat":"{{variant}}"}],"fieldConfig":{"defaults":{"unit":"ms"},"overrides":[]}},
+    {"id":4,"title":"Historical p95 latency; absolute limit 5 s","type":"stat","datasource":{"type":"prometheus","uid":"o2-prometheus"},"gridPos":{"x":12,"y":5,"w":12,"h":5},"targets":[{"refId":"A","expr":"o2_historical_latency_p95_ms{population=\"all\"}","instant":true,"legendFormat":"{{variant}}"}],"fieldConfig":{"defaults":{"unit":"ms","thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"red","value":5000}]}},"overrides":[]}},
+    {"id":5,"title":"Historical mean tokens; absolute limit 3000","type":"stat","datasource":{"type":"prometheus","uid":"o2-prometheus"},"gridPos":{"x":0,"y":10,"w":12,"h":5},"targets":[{"refId":"A","expr":"o2_historical_tokens_mean{population=\"all\"}","instant":true,"legendFormat":"{{variant}}"}],"fieldConfig":{"defaults":{"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"red","value":3000}]}},"overrides":[]}},
+    {"id":6,"title":"Historical operational error rate; absolute limit 1%","type":"stat","datasource":{"type":"prometheus","uid":"o2-prometheus"},"gridPos":{"x":12,"y":10,"w":12,"h":5},"targets":[{"refId":"A","expr":"o2_historical_operational_error_rate{population=\"all\"}","instant":true,"legendFormat":"{{variant}}"}],"fieldConfig":{"defaults":{"unit":"percentunit","thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"red","value":0.01}]}},"overrides":[]}},
+    {"id":7,"title":"Live service health (API intentionally stopped)","type":"stat","datasource":{"type":"prometheus","uid":"o2-prometheus"},"gridPos":{"x":0,"y":15,"w":24,"h":5},"targets":[{"refId":"A","expr":"o2_live_service_up","instant":true,"legendFormat":"{{service}}"}]}
+  ]
+}
