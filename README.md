@@ -5,9 +5,60 @@ The local project directory and Python package retain the name `rag-ab-testing-m
 
 University project O2 will compare Classic RAG and Agentic RAG using HotpotQA.
 Phase 1 data preparation, Phase 1.1 remote verification, Phase 2 retrieval
-infrastructure/evaluation and the Phase 3 Classic RAG baseline are implemented. The 4,000-question
+infrastructure/evaluation, the Phase 3 Classic RAG baseline and Phase 4 Agentic RAG are implemented. The 4,000-question
 candidate pool is not the final experiment sample; future power analysis will determine that size.
-No agent workflows, A/B experiments, serving or monitoring are implemented.
+The paired development comparison is separate from the later randomized A/B experiment.
+Serving, traffic simulation, statistical experiment analysis and monitoring are deferred.
+
+## Phase 4 Agentic RAG (Variant B)
+
+The agent uses the same pinned Ollama model and hybrid K=8 global retriever as A.
+A plain Python controller permits only `search` and `final_answer`, with at most
+three searches and four model calls. Request deadlines, per-call timeouts, context
+limits and a cumulative 20,000-token budget are enforced. Late outputs are unresolved;
+late worker results cannot change the request's evidence or returned response.
+
+With the existing Ollama model installed and populated Qdrant running:
+
+```powershell
+uv run --locked python scripts/agentic_rag.py ask --question "Who directed the film Jaws?"
+# Saves real smoke results and a runtime estimate using hand-written questions.
+uv run --locked python scripts/agentic_rag.py smoke
+# Saves smoke evidence and warmups, then alternates AB/BA order for all 50 development IDs.
+# Run 3 is the corrected implementation; historical runs 1 and 2 remain preserved.
+uv run --locked python scripts/agentic_rag.py evaluate --run 3
+uv run --locked python scripts/agentic_rag.py trajectory --question-id 5a7e035d5542997cc2c474f6
+$env:O2_INTEGRATION = '1'
+uv run --locked pytest -q --junitxml=artifacts/phase4_tests.xml
+uv run --locked python scripts/verify_phase4.py
+uv run --locked python scripts/report_agentic.py
+```
+
+The same run number resumes completed requests only when the full configuration,
+artifact fingerprints, model/runtime, evaluator version and hardware match. Completed
+failures stay in the denominator. An incompatible configuration creates a separate
+run identity; copying incompatible results into it is rejected. A torn final log line
+is preserved separately before recovery; interior corruption and duplicates are rejected.
+
+The [Phase 4 report](reports/phase4_agentic_rag.md) compares corrected A/B metrics,
+question-type slices, efficiency, failure analysis and the historical measurements.
+Machine-readable outputs are `reports/phase4_evaluation.json`, `phase4_predictions.json`,
+`phase4_trajectories.jsonl` (steps), and `phase4_trajectory_summaries.jsonl` (standalone
+requests with final outputs, termination reasons, totals and all steps). The
+[validation record](reports/phase4_validation.json) verifies recomputed metrics and hashes.
+
+Raw paired logs, historical exports/source, smoke estimates, warmup/session records
+and preservation hashes are DVC-tracked under `artifacts/phase4`. Restore them without
+rerunning inference:
+
+```powershell
+uv run --locked dvc pull artifacts/phase4.dvc --remote dagshub
+uv run --locked dvc status artifacts/phase4.dvc --cloud --remote dagshub
+```
+
+Keep the local DVC authentication setup described below. Do not recreate datasets,
+embeddings or the model merely to inspect results. Pilot/candidate question content
+is never used for evaluation; integrity checks only hash those files.
 
 ## Phase 3 Classic RAG (Variant A)
 
@@ -143,6 +194,9 @@ $env:DVC_GLOBAL_CONFIG_DIR = Join-Path (Get-Location) '.dvc-user-config'
 $env:DVC_SYSTEM_CONFIG_DIR = Join-Path (Get-Location) '.dvc-system-config'
 uv python install 3.11
 uv sync --locked
+# If DVC cannot open its default state SQLite database, persist a workspace-local
+# state path in the ignored local config. This preserves the artifact cache and auth.
+uv run --locked dvc config --local core.site_cache_dir "$((Get-Location).Path)/.dvc-site-cache"
 uv run --locked pytest -q
 # First acquisition downloads the immutable source if absent, then validates all records.
 uv run --locked python src/rag_data/prepare.py

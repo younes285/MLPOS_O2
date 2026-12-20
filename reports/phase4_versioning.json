@@ -1,0 +1,18 @@
+{
+  "verified_on": "2026-12-20",
+  "remote": "dagshub",
+  "target": "artifacts/phase4.dvc",
+  "directory_md5": "ef8e5ac1cb4f340eba4e583349b9cfa5.dir",
+  "artifact_files": 15,
+  "artifact_bytes": 5334966,
+  "uploaded_objects": 16,
+  "local_status": "Data and pipelines are up to date.",
+  "explicit_phase4_cloud_status": "Cache and remote 'dagshub' are in sync.",
+  "baseline_cloud_status": "Cache and remote 'dagshub' are in sync.",
+  "explicit_retrieval_cloud_status": "Cache and remote 'dagshub' are in sync.",
+  "fingerprint_evidence": "reports/phase4_validation.json",
+  "historical_preservation_manifest": "artifacts/phase4/history/manifest.json",
+  "corrected_run_key": "069c5e8aef61d808d37944694d3253f2f3f580dc3b84340d993d6ca5117ceaf1",
+  "original_datasets_or_embeddings_regenerated": false,
+  "variant_a_modified": false
+}

@@ -1,0 +1,37 @@
+{
+  "run_key": "069c5e8aef61d808d37944694d3253f2f3f580dc3b84340d993d6ca5117ceaf1",
+  "evaluation_metrics_recomputed": true,
+  "predictions_match_raw_log": true,
+  "standalone_trajectories_verified": 50,
+  "paired_results": 100,
+  "historical_files_preserved": {
+    "artifacts/phase4/run_1b6d1129870d1c15_1.jsonl": "544f34c2c927f46b9b8a7d946c0ac6f2210f64acea368a9d044a8da07a6a7d23",
+    "artifacts/phase4/run_1b6d1129870d1c15_2.jsonl": "039b2934a693f79319c0c59f3cac0d1eaaaf8b1002471fa2dde684cf175c7838",
+    "artifacts/phase4/evaluation_run1.json": "798776addca9c08a2fdbb9e1fcc9c9db135ed9917fceb5e4d88e37f3c6a91811",
+    "artifacts/phase4/history/agentic_before_correction.py": "e9140296a642ea281ba261b655d82abbb2d86658f10da6f0604d0642e09ca0af",
+    "artifacts/phase4/history/audit_before_correction.py": "93fd962a4d4cba6dca37bd48b1887805134cb3338b85f3eb2168c179067009dd",
+    "artifacts/phase4/history/evaluation_run2.json": "666f3d95c3af854c0fb123c6fb4dd40cca798051ba41430a9d614550812a6bd7",
+    "artifacts/phase4/history/evaluator_before_correction.py": "40626c9f0ba6ac283a5ac931ac9aac907c078aa088e36a3ae2a135091827822c",
+    "artifacts/phase4/history/predictions_run2.json": "877af2ab4aee33602fa7e698b96e55d08a538d32d4458699becb09c715d84b9e",
+    "artifacts/phase4/history/trajectories_run2.jsonl": "8da2a6d79b5fdf010e40ebaee1de731db391277400f36239a1f35cb7841059da"
+  },
+  "artifact_sha256": {
+    "candidate_pool.json": "5fa6b876d1e638fbd3297d166213edbbf181d401a2bf60542dddf8fe3f4fd935",
+    "corpus.json": "f19026ff240181334d7bc35398a9a163b2b943e3840608c5570f3617d4ee4b17",
+    "development.json": "695a7d852b2566dabd5d7cee276be347684ec8dc717b7bff544af915ddb80b9b",
+    "pilot.json": "dd7d3117dfe5283d682e66cab09df92f07de9030e9b050111ba716de81fafc5a",
+    "raw_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+    "chunks.json": "632a58e34333d5331d0dc30b11cdaf2482fb2831eafedc9608c90c85734f23ed",
+    "embeddings.npy": "4b4f0538ead92a60ebb4d77f334d9b037e6b6d1a7123f684ebd200f352cf8088",
+    "manifest.json": "46dc07f5d3952b34cc64d9cad6e9a4972529266820b59321f4e23e565b0fa7f8"
+  },
+  "tests": {
+    "tests": 128,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "smoke_and_warmups_verified": true,
+  "budget_violations": 0,
+  "timeouts": 0
+}

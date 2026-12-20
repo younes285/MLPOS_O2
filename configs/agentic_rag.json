@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "variant": "B_agentic_rag",
+  "provisional": true,
+  "shared_config": "configs/classic_rag.json",
+  "prompt_file": "configs/prompts/agentic_rag_v1.json",
+  "limits": {
+    "max_search_calls": 3,
+    "max_llm_calls": 4,
+    "max_query_characters": 300,
+    "llm_call_timeout_seconds": 120,
+    "search_call_timeout_seconds": 120,
+    "total_timeout_seconds": 300,
+    "cumulative_token_budget": 20000
+  },
+  "evidence_policy": "best_rank_then_search_order_skip_whole_chunks_v1"
+}
