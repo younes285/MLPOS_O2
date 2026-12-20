@@ -18,3 +18,4 @@ __pycache__/
 !/artifacts/*.dvc
 /.model-cache/
 /.docker-local/
+/.mlflow/

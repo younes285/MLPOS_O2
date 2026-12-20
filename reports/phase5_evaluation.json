@@ -1,0 +1,488 @@
+{
+  "metrics": {
+    "A": {
+      "all": {
+        "n": 150,
+        "exact_match": 0.35333333333333333,
+        "f1": 0.473940651940652,
+        "resolution_rate": 0.38,
+        "refusal_rate": 0.06666666666666667,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "citation_validity": 1.0,
+        "citation_error_count": 0,
+        "cites_all_gold_documents_rate": 0.3333333333333333,
+        "mean_input_tokens": 1414.7133333333334,
+        "mean_output_tokens": 26.586666666666666,
+        "mean_total_tokens": 1441.3,
+        "token_reported_n": 150,
+        "retrieval_calls": 150,
+        "llm_calls": 150,
+        "attribution": {
+          "generation_failure": 60,
+          "retrieval_failure": 33,
+          "success": 57
+        },
+        "retrieval_latency_ms": {
+          "mean": 617.7360806666669,
+          "median": 447.37214999986463,
+          "p95": 1308.5180300000422
+        },
+        "generation_latency_ms": {
+          "mean": 686.0183059999508,
+          "median": 608.5637500000303,
+          "p95": 1132.2880450001774
+        },
+        "end_to_end_latency_ms": {
+          "mean": 1332.3933566666772,
+          "median": 1084.916599999815,
+          "p95": 2572.6436150001023
+        },
+        "coverage_retrieved": 0.8733333333333333,
+        "coverage_final_context": 0.8733333333333333,
+        "all_support_retrieved": 0.7533333333333333,
+        "all_support_final_context": 0.7533333333333333,
+        "mean_retrieval_calls": 1.0,
+        "mean_llm_calls": 1.0,
+        "resolved": 57,
+        "total_tokens": 216195,
+        "total_seconds": 199.85900350000153,
+        "tokens_per_resolved": 3792.8947368421054,
+        "seconds_per_resolved": 3.5062983070175706
+      },
+      "bridge": {
+        "n": 120,
+        "exact_match": 0.30833333333333335,
+        "f1": 0.45115597365597365,
+        "resolution_rate": 0.3416666666666667,
+        "refusal_rate": 0.058333333333333334,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "citation_validity": 1.0,
+        "citation_error_count": 0,
+        "cites_all_gold_documents_rate": 0.25,
+        "mean_input_tokens": 1455.7916666666667,
+        "mean_output_tokens": 26.741666666666667,
+        "mean_total_tokens": 1482.5333333333333,
+        "token_reported_n": 120,
+        "retrieval_calls": 120,
+        "llm_calls": 120,
+        "attribution": {
+          "generation_failure": 47,
+          "retrieval_failure": 32,
+          "success": 41
+        },
+        "retrieval_latency_ms": {
+          "mean": 659.9047483333454,
+          "median": 468.65345000014713,
+          "p95": 2085.4451600006537
+        },
+        "generation_latency_ms": {
+          "mean": 706.1112033333073,
+          "median": 631.9105999996282,
+          "p95": 1125.4660949998197
+        },
+        "end_to_end_latency_ms": {
+          "mean": 1395.5320816666926,
+          "median": 1117.6105999998072,
+          "p95": 3334.255409999558
+        },
+        "coverage_retrieved": 0.8458333333333333,
+        "coverage_final_context": 0.8458333333333333,
+        "all_support_retrieved": 0.7,
+        "all_support_final_context": 0.7,
+        "mean_retrieval_calls": 1.0,
+        "mean_llm_calls": 1.0,
+        "resolved": 41,
+        "total_tokens": 177904,
+        "total_seconds": 167.46384980000315,
+        "tokens_per_resolved": 4339.121951219512,
+        "seconds_per_resolved": 4.084484141463491
+      },
+      "comparison": {
+        "n": 30,
+        "exact_match": 0.5333333333333333,
+        "f1": 0.5650793650793651,
+        "resolution_rate": 0.5333333333333333,
+        "refusal_rate": 0.1,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "citation_validity": 1.0,
+        "citation_error_count": 0,
+        "cites_all_gold_documents_rate": 0.6666666666666666,
+        "mean_input_tokens": 1250.4,
+        "mean_output_tokens": 25.966666666666665,
+        "mean_total_tokens": 1276.3666666666666,
+        "token_reported_n": 30,
+        "retrieval_calls": 30,
+        "llm_calls": 30,
+        "attribution": {
+          "generation_failure": 13,
+          "retrieval_failure": 1,
+          "success": 16
+        },
+        "retrieval_latency_ms": {
+          "mean": 449.06140999995233,
+          "median": 402.70709999958854,
+          "p95": 796.4819550002626
+        },
+        "generation_latency_ms": {
+          "mean": 605.6467166665243,
+          "median": 541.1550499998157,
+          "p95": 1044.2512399995842
+        },
+        "end_to_end_latency_ms": {
+          "mean": 1079.8384566666148,
+          "median": 972.5554000001466,
+          "p95": 2104.0014450000835
+        },
+        "coverage_retrieved": 0.9833333333333333,
+        "coverage_final_context": 0.9833333333333333,
+        "all_support_retrieved": 0.9666666666666667,
+        "all_support_final_context": 0.9666666666666667,
+        "mean_retrieval_calls": 1.0,
+        "mean_llm_calls": 1.0,
+        "resolved": 16,
+        "total_tokens": 38291,
+        "total_seconds": 32.395153699998446,
+        "tokens_per_resolved": 2393.1875,
+        "seconds_per_resolved": 2.024697106249903
+      }
+    },
+    "B": {
+      "all": {
+        "n": 150,
+        "exact_match": 0.38666666666666666,
+        "f1": 0.45201568801568803,
+        "resolution_rate": 0.4066666666666667,
+        "refusal_rate": 0.006666666666666667,
+        "invalid_output_rate": 0.006666666666666667,
+        "error_rate": 0.006666666666666667,
+        "citation_validity": 0.9932432432432432,
+        "citation_error_count": 1,
+        "cites_all_gold_documents_rate": 0.28,
+        "mean_input_tokens": 4228.62,
+        "mean_output_tokens": 82.48,
+        "mean_total_tokens": 4311.1,
+        "token_reported_n": 150,
+        "retrieval_calls": 236,
+        "llm_calls": 493,
+        "attribution": {
+          "generation_failure": 50,
+          "operational_failure": 2,
+          "retrieval_failure": 37,
+          "success": 61
+        },
+        "retrieval_latency_ms": {
+          "mean": 853.7986480000291,
+          "median": 506.0201500000403,
+          "p95": 2867.182565000256
+        },
+        "generation_latency_ms": {
+          "mean": 2181.387776000035,
+          "median": 1610.8304000003955,
+          "p95": 3605.1029850000277
+        },
+        "end_to_end_latency_ms": {
+          "mean": 3146.111890000036,
+          "median": 2260.265700000218,
+          "p95": 7045.869150000329
+        },
+        "coverage_retrieved": 0.85,
+        "coverage_final_context": 0.85,
+        "all_support_retrieved": 0.7066666666666667,
+        "all_support_final_context": 0.7066666666666667,
+        "mean_retrieval_calls": 1.5733333333333333,
+        "mean_llm_calls": 3.2866666666666666,
+        "resolved": 61,
+        "total_tokens": 646665,
+        "total_seconds": 471.9167835000054,
+        "tokens_per_resolved": 10601.065573770491,
+        "seconds_per_resolved": 7.736340713114843,
+        "trajectory": {
+          "mean_agent_steps": 3.2866666666666666,
+          "successful_tool_call_rate": 1.0,
+          "repeated_query_rate": 0.30994152046783624,
+          "invalid_action_rate": 0.21906693711967545,
+          "search_limit_hit_rate": 0.12666666666666668,
+          "llm_call_limit_hit_rate": 0.4533333333333333,
+          "token_budget_violation_count": 0,
+          "timeout_count": 0,
+          "termination_reasons": {
+            "final_answer": 147,
+            "insufficient_evidence": 1,
+            "llm_call_limit": 1,
+            "llm_error": 1
+          },
+          "resolution_by_search_calls": {
+            "1": {
+              "n": 83,
+              "resolved": 35,
+              "rate": 0.42168674698795183
+            },
+            "2": {
+              "n": 48,
+              "resolved": 20,
+              "rate": 0.4166666666666667
+            },
+            "3": {
+              "n": 19,
+              "resolved": 6,
+              "rate": 0.3157894736842105
+            }
+          }
+        }
+      },
+      "bridge": {
+        "n": 120,
+        "exact_match": 0.325,
+        "f1": 0.40113072113072107,
+        "resolution_rate": 0.35,
+        "refusal_rate": 0.0,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.008333333333333333,
+        "citation_validity": 1.0,
+        "citation_error_count": 0,
+        "cites_all_gold_documents_rate": 0.21666666666666667,
+        "mean_input_tokens": 4261.858333333334,
+        "mean_output_tokens": 82.9,
+        "mean_total_tokens": 4344.758333333333,
+        "token_reported_n": 120,
+        "retrieval_calls": 184,
+        "llm_calls": 391,
+        "attribution": {
+          "generation_failure": 41,
+          "operational_failure": 1,
+          "retrieval_failure": 36,
+          "success": 42
+        },
+        "retrieval_latency_ms": {
+          "mean": 894.3492316666985,
+          "median": 487.65795000053913,
+          "p95": 3503.54595000117
+        },
+        "generation_latency_ms": {
+          "mean": 2214.31479583332,
+          "median": 1561.2166500000058,
+          "p95": 3548.98767000054
+        },
+        "end_to_end_latency_ms": {
+          "mean": 3217.016254166719,
+          "median": 2143.609100000049,
+          "p95": 7961.839890000145
+        },
+        "coverage_retrieved": 0.8166666666666667,
+        "coverage_final_context": 0.8166666666666667,
+        "all_support_retrieved": 0.6416666666666667,
+        "all_support_final_context": 0.6416666666666667,
+        "mean_retrieval_calls": 1.5333333333333334,
+        "mean_llm_calls": 3.2583333333333333,
+        "resolved": 42,
+        "total_tokens": 521371,
+        "total_seconds": 386.0419505000064,
+        "tokens_per_resolved": 12413.595238095239,
+        "seconds_per_resolved": 9.191475011904915,
+        "trajectory": {
+          "mean_agent_steps": 3.2583333333333333,
+          "successful_tool_call_rate": 1.0,
+          "repeated_query_rate": 0.3210332103321033,
+          "invalid_action_rate": 0.22250639386189258,
+          "search_limit_hit_rate": 0.1,
+          "llm_call_limit_hit_rate": 0.43333333333333335,
+          "token_budget_violation_count": 0,
+          "timeout_count": 0,
+          "termination_reasons": {
+            "final_answer": 119,
+            "llm_error": 1
+          },
+          "resolution_by_search_calls": {
+            "1": {
+              "n": 68,
+              "resolved": 26,
+              "rate": 0.38235294117647056
+            },
+            "2": {
+              "n": 40,
+              "resolved": 13,
+              "rate": 0.325
+            },
+            "3": {
+              "n": 12,
+              "resolved": 3,
+              "rate": 0.25
+            }
+          }
+        }
+      },
+      "comparison": {
+        "n": 30,
+        "exact_match": 0.6333333333333333,
+        "f1": 0.6555555555555554,
+        "resolution_rate": 0.6333333333333333,
+        "refusal_rate": 0.03333333333333333,
+        "invalid_output_rate": 0.03333333333333333,
+        "error_rate": 0.0,
+        "citation_validity": 0.9655172413793104,
+        "citation_error_count": 1,
+        "cites_all_gold_documents_rate": 0.5333333333333333,
+        "mean_input_tokens": 4095.6666666666665,
+        "mean_output_tokens": 80.8,
+        "mean_total_tokens": 4176.466666666666,
+        "token_reported_n": 30,
+        "retrieval_calls": 52,
+        "llm_calls": 102,
+        "attribution": {
+          "generation_failure": 9,
+          "operational_failure": 1,
+          "retrieval_failure": 1,
+          "success": 19
+        },
+        "retrieval_latency_ms": {
+          "mean": 691.5963133333511,
+          "median": 630.8404999999766,
+          "p95": 1364.9840350000425
+        },
+        "generation_latency_ms": {
+          "mean": 2049.679696666893,
+          "median": 1700.283949999175,
+          "p95": 2988.34900499955
+        },
+        "end_to_end_latency_ms": {
+          "mean": 2862.4944333332987,
+          "median": 2417.980549999811,
+          "p95": 4266.999834999973
+        },
+        "coverage_retrieved": 0.9833333333333333,
+        "coverage_final_context": 0.9833333333333333,
+        "all_support_retrieved": 0.9666666666666667,
+        "all_support_final_context": 0.9666666666666667,
+        "mean_retrieval_calls": 1.7333333333333334,
+        "mean_llm_calls": 3.4,
+        "resolved": 19,
+        "total_tokens": 125294,
+        "total_seconds": 85.87483299999897,
+        "tokens_per_resolved": 6594.421052631579,
+        "seconds_per_resolved": 4.519728052631525,
+        "trajectory": {
+          "mean_agent_steps": 3.4,
+          "successful_tool_call_rate": 1.0,
+          "repeated_query_rate": 0.2676056338028169,
+          "invalid_action_rate": 0.20588235294117646,
+          "search_limit_hit_rate": 0.23333333333333334,
+          "llm_call_limit_hit_rate": 0.5333333333333333,
+          "token_budget_violation_count": 0,
+          "timeout_count": 0,
+          "termination_reasons": {
+            "final_answer": 28,
+            "insufficient_evidence": 1,
+            "llm_call_limit": 1
+          },
+          "resolution_by_search_calls": {
+            "1": {
+              "n": 15,
+              "resolved": 9,
+              "rate": 0.6
+            },
+            "2": {
+              "n": 8,
+              "resolved": 7,
+              "rate": 0.875
+            },
+            "3": {
+              "n": 7,
+              "resolved": 3,
+              "rate": 0.42857142857142855
+            }
+          }
+        }
+      }
+    }
+  },
+  "differences": {
+    "all": {
+      "additional_resolved": 4,
+      "additional_total_tokens": 430470,
+      "additional_tokens_per_additional_resolved": 107617.5,
+      "resolution_difference_pp": 2.666666666666667,
+      "mean_latency_difference_ms": 1813.718533333359,
+      "mean_tokens_difference": 2869.8
+    },
+    "bridge": {
+      "additional_resolved": 1,
+      "additional_total_tokens": 343467,
+      "additional_tokens_per_additional_resolved": 343467.0,
+      "resolution_difference_pp": 0.8333333333333304,
+      "mean_latency_difference_ms": 1821.4841725000265,
+      "mean_tokens_difference": 2862.225
+    },
+    "comparison": {
+      "additional_resolved": 3,
+      "additional_total_tokens": 87003,
+      "additional_tokens_per_additional_resolved": 29001.0,
+      "resolution_difference_pp": 9.999999999999998,
+      "mean_latency_difference_ms": 1782.655976666684,
+      "mean_tokens_difference": 2900.0999999999995
+    }
+  },
+  "later_searches_recovered_full_support": 8,
+  "run_key": "0f0809f55acc0a091f5f05fc91dee9e66135fd9a7c94de12f5ce959987b2221c",
+  "split": "pilot",
+  "n": 150,
+  "frozen_pipeline": "frozen_pipeline.json",
+  "pipeline_version": "457b5abd1355542e5f61f8fb7039d6b6ea2c561bd2906f4b479f519e213248b9",
+  "sessions": [
+    "session_1797731608573268500.json"
+  ],
+  "consistency_evaluation": {
+    "enabled": false,
+    "reason": "Optional repeated development inference omitted to bound local GPU/runtime use; existing development repeats are historical and are not independent pilot observations."
+  },
+  "comparison": {
+    "all": {
+      "a_missing_evidence": 37,
+      "b_recovered_evidence": 6,
+      "b_recovered_and_resolved": 2,
+      "b_lost_evidence_a_had": 13,
+      "b_multi_search_questions": 67,
+      "b_extra_search_added_required_document": 8,
+      "b_extra_search_added_and_resolved": 2,
+      "outcome_counts": {
+        "both_succeed": 47,
+        "a_fails_b_succeeds": 14,
+        "a_succeeds_b_fails": 10,
+        "both_fail": 79
+      }
+    },
+    "bridge": {
+      "a_missing_evidence": 36,
+      "b_recovered_evidence": 5,
+      "b_recovered_and_resolved": 2,
+      "b_lost_evidence_a_had": 12,
+      "b_multi_search_questions": 52,
+      "b_extra_search_added_required_document": 6,
+      "b_extra_search_added_and_resolved": 1,
+      "outcome_counts": {
+        "both_succeed": 33,
+        "a_fails_b_succeeds": 9,
+        "a_succeeds_b_fails": 8,
+        "both_fail": 70
+      }
+    },
+    "comparison": {
+      "a_missing_evidence": 1,
+      "b_recovered_evidence": 1,
+      "b_recovered_and_resolved": 0,
+      "b_lost_evidence_a_had": 1,
+      "b_multi_search_questions": 15,
+      "b_extra_search_added_required_document": 2,
+      "b_extra_search_added_and_resolved": 1,
+      "outcome_counts": {
+        "both_succeed": 14,
+        "a_fails_b_succeeds": 5,
+        "a_succeeds_b_fails": 2,
+        "both_fail": 9
+      }
+    }
+  },
+  "artifact_directory": "artifacts/phase5/runs/0f0809f55acc0a09"
+}

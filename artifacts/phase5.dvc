@@ -1,0 +1,6 @@
+outs:
+- md5: 2b1167389c74cb08c84e0c7c5d4147d2.dir
+  size: 29619077
+  nfiles: 56
+  hash: md5
+  path: phase5

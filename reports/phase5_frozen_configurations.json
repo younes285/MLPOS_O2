@@ -1,0 +1,158 @@
+{
+  "run_key": "0f0809f55acc0a091f5f05fc91dee9e66135fd9a7c94de12f5ce959987b2221c",
+  "schema_version": 1,
+  "split": "pilot",
+  "evaluator_version": "o2_pilot_v1",
+  "approved_pipeline_commit": "22f4e4e1b4014b1ac0d19a16ccd46cd1ec32568b",
+  "pipeline_sources": {
+    "configs/classic_rag.json": "d7596c030f52b2bfc2539818ce698d7410850b26ec22101a929160cf35a0d069",
+    "configs/agentic_rag.json": "6448e096fb72d4612b1c919687df5e88c3a62a0cf7afc05b7929208543859b91",
+    "configs/prompts/classic_rag_v1.json": "c687bc50ad82015d8c63d2995f784499cae1b125745bd12b66eeae9dc44077e6",
+    "configs/prompts/agentic_rag_v1.json": "14c8f9e233789527eaa1007e15a1095ae7d1629041226d79b5f14923567d033d",
+    "configs/selected_retriever.json": "96c35ce34c16c71554d806fba8e592a9377da0cfa667fa1811163384935ce677",
+    "configs/retrieval.json": "a0b73d342459682f856784c48cab7aabf6c24da99e51256e75390e63cf48627b",
+    "src/rag_data/classic.py": "789912a820799e14130e898afe33dda05a598a3304f8927d2be0883a9cca9471",
+    "src/rag_data/agentic.py": "50d0dba52f0917483fe9d94511e00ab8f6f33e6b4bb170513ecbf94916bed20a",
+    "src/rag_data/retrieval.py": "d9f5ac70ec4b6e039d01c3a7f894bf86c999e2642d0392ad5ab69b015c28f5bd",
+    "src/rag_data/answer_eval.py": "878f1787a7eeef1b45787fc773c17d0f73e4dd6f360295eef23c76b7e889ec44",
+    "scripts/classic_rag.py": "4f7f752236509aca5286602e9b43a58b0cb9402f43b2ce0671edb5dbf23961fc",
+    "scripts/retrieval_pipeline.py": "a08798adb34eea803d992db593e54a51f3fd04bf7a6379c69e214b436acb864a",
+    "scripts/agentic_rag.py": "a9ce1e33a6dc995e52d6317f5bfc172da11468c9cf5fc51abb8860a50a36fbbf",
+    "scripts/phase4_support.py": "d3bc503a3a7043cf62dbf44fd8389c6a464827803392492382ba78e39a2db7ac"
+  },
+  "pipeline_version": "457b5abd1355542e5f61f8fb7039d6b6ea2c561bd2906f4b479f519e213248b9",
+  "inputs": {
+    "dataset_sha256": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+    "checked_sha256": {
+      "pilot.json": "dd7d3117dfe5283d682e66cab09df92f07de9030e9b050111ba716de81fafc5a",
+      "development.json": "695a7d852b2566dabd5d7cee276be347684ec8dc717b7bff544af915ddb80b9b",
+      "corpus.json": "f19026ff240181334d7bc35398a9a163b2b943e3840608c5570f3617d4ee4b17",
+      "raw_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+      "chunks.json": "632a58e34333d5331d0dc30b11cdaf2482fb2831eafedc9608c90c85734f23ed",
+      "embeddings.npy": "4b4f0538ead92a60ebb4d77f334d9b037e6b6d1a7123f684ebd200f352cf8088",
+      "manifest.json": "46dc07f5d3952b34cc64d9cad6e9a4972529266820b59321f4e23e565b0fa7f8"
+    },
+    "candidate_sha256_from_approved_manifest": "5fa6b876d1e638fbd3297d166213edbbf181d401a2bf60542dddf8fe3f4fd935",
+    "candidate_content_opened": false
+  },
+  "evaluator_sources": {
+    "scripts/pilot_support.py": "7569b340d9753b2b73e24dad4fa4b0dc983f5f94224b3044eb7ca9f328340fb9",
+    "scripts/offline_evaluation.py": "5436579e3d8bf50bda5a01e3d305afa60a58bf13fb6bc60c584a44330d329c19",
+    "scripts/mlflow_tracking.py": "565704d66e1c79037f56ac304263b54dad65c6f86dc9a9a0add191577c6bf292",
+    "configs/offline_evaluation.json": "145d31ddefb4b62b3f977a18cfac082573c9f4b1d2f21c5c6ffcfd7edf247bc4",
+    "pyproject.toml": "d5d2e7261ca095fbed90b22ed64126395ee287416904df61809d6e206c05a8da",
+    "uv.lock": "f8c33056d8efc74347a430b0eee1fedc58634b32ecef27475b44309bd994f3dd"
+  },
+  "classic_config": {
+    "schema_version": 1,
+    "variant": "A_classic_rag",
+    "prompt_file": "configs/prompts/classic_rag_v1.json",
+    "llm": {
+      "runtime": "ollama",
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "tokenizer": "Qwen/Qwen2.5-3B-Instruct",
+      "tokenizer_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "context_window": 8192,
+      "max_output_tokens": 256,
+      "temperature": 0,
+      "seed": 42,
+      "timeout_seconds": 120,
+      "keep_alive": "30m"
+    },
+    "context": {
+      "evidence_token_budget": 4096,
+      "template_overhead_tokens": 64,
+      "oversize_policy": "rank_order_skip_whole_documents_v1"
+    }
+  },
+  "agent_config": {
+    "schema_version": 2,
+    "variant": "B_agentic_rag",
+    "provisional": true,
+    "shared_config": "configs/classic_rag.json",
+    "prompt_file": "configs/prompts/agentic_rag_v1.json",
+    "limits": {
+      "max_search_calls": 3,
+      "max_llm_calls": 4,
+      "max_query_characters": 300,
+      "llm_call_timeout_seconds": 120,
+      "search_call_timeout_seconds": 120,
+      "total_timeout_seconds": 300,
+      "cumulative_token_budget": 20000
+    },
+    "evidence_policy": "best_rank_then_search_order_skip_whole_chunks_v1"
+  },
+  "protocol": {
+    "schema_version": 1,
+    "phase": 5,
+    "evaluator_version": "o2_pilot_v1",
+    "approved_pipeline_commit": "22f4e4e1b4014b1ac0d19a16ccd46cd1ec32568b",
+    "pilot_file": "data/processed/pilot.json",
+    "expected_questions": 150,
+    "expected_types": {
+      "bridge": 120,
+      "comparison": 30
+    },
+    "warmups_per_variant": 3,
+    "order": "sequential_alternating_AB_BA",
+    "resolution_rule": "EM == 1 or F1 >= 0.8",
+    "tracking_database": ".mlflow/mlflow.db",
+    "tracking_artifacts": ".mlflow/artifacts",
+    "pilot_experiment": "O2_RAG_Pilot",
+    "development_experiment": "O2_RAG_Development",
+    "consistency_evaluation": {
+      "enabled": false,
+      "reason": "Optional repeated development inference omitted to bound local GPU/runtime use; existing development repeats are historical and are not independent pilot observations."
+    }
+  },
+  "model": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "runtime": "ollama",
+    "runtime_version": "0.40.25",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 2048,
+      "runner": "ggml"
+    }
+  },
+  "retrieval": {
+    "mode": "hybrid",
+    "top_k": 8,
+    "collection": "hotpot_419115ab1c8f4787b4f96f848cc71201f3eb29d2bd106ee387c2af56e05cb3ba",
+    "encoder_hardware": {
+      "device": "cpu",
+      "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+      "logical_cpus": 16,
+      "model_load_source": "pinned_local_snapshot",
+      "ram_bytes": 16558178304,
+      "torch": "2.6.0+cpu",
+      "torch_cuda": null,
+      "cpu_fallback": "CUDA unavailable in installed PyTorch/runtime",
+      "gpu": null,
+      "platform": "Windows-10-10.0.26300-SP0",
+      "torch_threads": 8,
+      "visible_nvidia_gpus": "NVIDIA GeForce RTX 3060 Laptop GPU, 566.07, 6144 MiB"
+    }
+  },
+  "inference_dependencies": {
+    "torch": "2.6.0",
+    "transformers": "4.49.0",
+    "sentence-transformers": "3.4.1",
+    "qdrant-client": "1.13.3",
+    "numpy": "2.2.6",
+    "rank-bm25": "0.2.2"
+  },
+  "mlflow_version": "3.7.0",
+  "resolution_rule": "EM == 1 or F1 >= 0.8"
+}

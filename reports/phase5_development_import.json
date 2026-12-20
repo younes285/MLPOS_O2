@@ -1,0 +1,77 @@
+{
+  "experiment": "O2_RAG_Development",
+  "runs": [
+    {
+      "experiment_name": "O2_RAG_Development",
+      "experiment_id": "1",
+      "run_id": "badd60d78c5f4ff18c15cc0dc7cc2b1f",
+      "variant": "A",
+      "split": "development",
+      "ui_path": "/#/experiments/1/runs/badd60d78c5f4ff18c15cc0dc7cc2b1f",
+      "metrics_verified": 84
+    },
+    {
+      "experiment_name": "O2_RAG_Development",
+      "experiment_id": "1",
+      "run_id": "ad2f75e985d64a8eb3901a5695d24689",
+      "variant": "A",
+      "split": "development",
+      "ui_path": "/#/experiments/1/runs/ad2f75e985d64a8eb3901a5695d24689",
+      "metrics_verified": 117
+    },
+    {
+      "experiment_name": "O2_RAG_Development",
+      "experiment_id": "1",
+      "run_id": "9a8c7e8281cb46acab9a4d2eb6485e3a",
+      "variant": "B",
+      "split": "development",
+      "ui_path": "/#/experiments/1/runs/9a8c7e8281cb46acab9a4d2eb6485e3a",
+      "metrics_verified": 164
+    },
+    {
+      "experiment_name": "O2_RAG_Development",
+      "experiment_id": "1",
+      "run_id": "ab275c012a7a4411a055a4cdcea96ea2",
+      "variant": "A",
+      "split": "development",
+      "ui_path": "/#/experiments/1/runs/ab275c012a7a4411a055a4cdcea96ea2",
+      "metrics_verified": 117
+    },
+    {
+      "experiment_name": "O2_RAG_Development",
+      "experiment_id": "1",
+      "run_id": "d349374ead84446d9837ee3a98e9b131",
+      "variant": "B",
+      "split": "development",
+      "ui_path": "/#/experiments/1/runs/d349374ead84446d9837ee3a98e9b131",
+      "metrics_verified": 164
+    },
+    {
+      "experiment_name": "O2_RAG_Development",
+      "experiment_id": "1",
+      "run_id": "8fb15b469444409d9a8efc3f9f8a0873",
+      "variant": "A",
+      "split": "development",
+      "ui_path": "/#/experiments/1/runs/8fb15b469444409d9a8efc3f9f8a0873",
+      "metrics_verified": 117
+    },
+    {
+      "experiment_name": "O2_RAG_Development",
+      "experiment_id": "1",
+      "run_id": "d91ea6e5b0564748b0b00ccbb86b25cd",
+      "variant": "B",
+      "split": "development",
+      "ui_path": "/#/experiments/1/runs/d91ea6e5b0564748b0b00ccbb86b25cd",
+      "metrics_verified": 167
+    },
+    {
+      "experiment_name": "O2_RAG_Development",
+      "experiment_id": "1",
+      "run_id": "750795faeb394fb4b6506117afdc6a89",
+      "variant": "retrieval",
+      "split": "development",
+      "ui_path": "/#/experiments/1/runs/750795faeb394fb4b6506117afdc6a89",
+      "metrics_verified": 216
+    }
+  ]
+}

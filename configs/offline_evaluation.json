@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "phase": 5,
+  "evaluator_version": "o2_pilot_v1",
+  "approved_pipeline_commit": "22f4e4e1b4014b1ac0d19a16ccd46cd1ec32568b",
+  "pilot_file": "data/processed/pilot.json",
+  "expected_questions": 150,
+  "expected_types": {"bridge": 120, "comparison": 30},
+  "warmups_per_variant": 3,
+  "order": "sequential_alternating_AB_BA",
+  "resolution_rule": "EM == 1 or F1 >= 0.8",
+  "tracking_database": ".mlflow/mlflow.db",
+  "tracking_artifacts": ".mlflow/artifacts",
+  "pilot_experiment": "O2_RAG_Pilot",
+  "development_experiment": "O2_RAG_Development",
+  "consistency_evaluation": {
+    "enabled": false,
+    "reason": "Optional repeated development inference omitted to bound local GPU/runtime use; existing development repeats are historical and are not independent pilot observations."
+  }
+}

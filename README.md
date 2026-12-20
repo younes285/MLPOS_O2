@@ -5,10 +5,73 @@ The local project directory and Python package retain the name `rag-ab-testing-m
 
 University project O2 will compare Classic RAG and Agentic RAG using HotpotQA.
 Phase 1 data preparation, Phase 1.1 remote verification, Phase 2 retrieval
-infrastructure/evaluation, the Phase 3 Classic RAG baseline and Phase 4 Agentic RAG are implemented. The 4,000-question
+infrastructure/evaluation, Classic RAG (Phase 3), Agentic RAG (Phase 4), and offline
+pilot evaluation with MLflow tracking (Phase 5) are implemented. The 4,000-question
 candidate pool is not the final experiment sample; future power analysis will determine that size.
 The paired development comparison is separate from the later randomized A/B experiment.
 Serving, traffic simulation, statistical experiment analysis and monitoring are deferred.
+
+## Phase 5 offline pilot evaluation and MLflow
+
+The approved Phase 4 pipelines are frozen and compared on the existing 150 pilot
+questions (120 bridge, 30 comparison). This is a paired offline study with sequential,
+alternating AB/BA order, identical model/retrieval/context settings and three warmups
+per variant. The resolution rule remains `EM == 1 or F1 >= 0.8`. Failures remain in
+the denominator. Candidate question content is never loaded by the pilot evaluator.
+
+MLflow 3.7.0 uses persistent local SQLite at `.mlflow/mlflow.db` and artifacts under
+`.mlflow/artifacts`. SQLAlchemy is constrained to its compatible 2.0 series; `uv.lock`
+pins the environment. No MLflow training or model registration is performed.
+
+```powershell
+uv sync --locked
+$env:O2_INTEGRATION = '1'
+uv run --locked pytest -q --junitxml=artifacts/phase5_tests.xml
+uv run --locked python scripts/offline_evaluation.py import-development
+uv run --locked python scripts/offline_evaluation.py freeze
+uv run --locked python scripts/offline_evaluation.py smoke
+uv run --locked python scripts/offline_evaluation.py evaluate
+uv run --locked python scripts/verify_phase5.py
+uv run --locked python scripts/report_offline.py
+# Re-log reports/artifacts without repeating inference.
+uv run --locked python scripts/offline_evaluation.py log-results
+# Add token-completeness metadata and make a consistent database/artifact snapshot.
+uv run --locked python scripts/snapshot_tracking.py
+# Optional local inspection UI; keep this running in a separate terminal.
+uv run --locked mlflow ui --backend-store-uri "sqlite:///$((Get-Location).Path.Replace('\','/'))/.mlflow/mlflow.db" --host 127.0.0.1 --port 5000
+```
+
+`O2_RAG_Pilot` contains separate A/B runs. Eight earlier retrieval/development runs
+are imported into `O2_RAG_Development`, tagged historical with their original pipeline
+state. Historical and pilot results are never pooled. The UI shows recorded metrics,
+parameters, predictions, trajectory summaries and reports; IDs are recorded in
+`reports/phase5_mlflow.json` and `reports/phase5_development_import.json`.
+
+The freeze binds approved pipeline sources/configurations, prompt hashes, model
+digest/runtime, dataset/pilot/embedding fingerprints, inference packages, hardware,
+evaluator code and lockfile. Requests are saved and fsynced individually. The same
+command resumes compatible completed responses, including failures, without repeating
+them. A different freeze after pilot exposure requires an explicit new study approval.
+Do not tune pipelines using pilot outcomes.
+
+See [the Phase 5 report](reports/phase5_offline_evaluation.md),
+[compact measured results](reports/phase5_evaluation.json) and
+[validation evidence](reports/phase5_validation.json). Full predictions, observable
+trajectories, smoke/session evidence, raw logs, distributions for Phase 6 and a consistent
+MLflow database/artifact snapshot are DVC-tracked under `artifacts/phase5`:
+
+```powershell
+uv run --locked dvc pull artifacts/phase5.dvc --remote dagshub
+uv run --locked dvc status artifacts/phase5.dvc --cloud --remote dagshub
+```
+
+Restore DVC artifacts before inspecting/re-logging on another machine. SQLite snapshot
+artifact URIs retain their original workspace location; on another path, use
+`log-results` and `import-development` to build a fresh local tracking store from the
+versioned results, without inference. Do not commit `.mlflow` databases or generated
+pilot predictions directly to Git. The optional consistency study is omitted to bound
+local GPU/runtime use. Power analysis, final hypothesis tests and experiment traffic
+remain outside Phase 5.
 
 ## Phase 4 Agentic RAG (Variant B)
 
@@ -57,8 +120,9 @@ uv run --locked dvc status artifacts/phase4.dvc --cloud --remote dagshub
 ```
 
 Keep the local DVC authentication setup described below. Do not recreate datasets,
-embeddings or the model merely to inspect results. Pilot/candidate question content
-is never used for evaluation; integrity checks only hash those files.
+embeddings or the model merely to inspect results. Phase 4 does not evaluate pilot
+or candidate questions; its integrity checks only hash those files. Phase 5 uses
+the pilot split as described above.
 
 ## Phase 3 Classic RAG (Variant A)
 

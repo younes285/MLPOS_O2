@@ -1,0 +1,33 @@
+{
+  "run_key": "0f0809f55acc0a091f5f05fc91dee9e66135fd9a7c94de12f5ce959987b2221c",
+  "database": ".mlflow\\mlflow.db",
+  "artifact_store": ".mlflow/artifacts",
+  "snapshot": "artifacts\\phase5\\tracking_snapshot",
+  "tracking_uri": "sqlite:///C:/Users/mosta/OneDrive/Desktop/MLOPS/rag-ab-testing-mlops/.mlflow/mlflow.db",
+  "relocation_note": "Artifact URIs in the SQLite snapshot reference this original workspace. On another path, re-log the versioned results with the CLI into a fresh local store.",
+  "database_integrity": "ok",
+  "snapshot_files": 41,
+  "database_sha256": "5eb3b271889898f46c0ffbb3e3f3da269e14d5e3e899eee8eaf0bd8b2c708d57",
+  "manifest": "artifacts/phase5/tracking_snapshot_manifest.json",
+  "pilot_runs": [
+    {
+      "experiment_name": "O2_RAG_Pilot",
+      "experiment_id": "2",
+      "run_id": "2417008ca10449759944f409d61eaf3e",
+      "variant": "A",
+      "split": "pilot",
+      "ui_path": "/#/experiments/2/runs/2417008ca10449759944f409d61eaf3e",
+      "metrics_verified": 117
+    },
+    {
+      "experiment_name": "O2_RAG_Pilot",
+      "experiment_id": "2",
+      "run_id": "474f5e61afed49adab5eb586c0a5282f",
+      "variant": "B",
+      "split": "pilot",
+      "ui_path": "/#/experiments/2/runs/474f5e61afed49adab5eb586c0a5282f",
+      "metrics_verified": 180
+    }
+  ],
+  "historical_runs": 8
+}
