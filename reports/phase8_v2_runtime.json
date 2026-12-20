@@ -1,0 +1,17 @@
+{
+  "first_assignment": "2026-12-20T18:51:07.234160+00:00",
+  "last_completion": "2026-12-20T20:58:31.293165+00:00",
+  "primary_wall_seconds": 7644.059005,
+  "original_inference_seconds": 6645.30958380005,
+  "session_elapsed_seconds": 7705.4529999999995,
+  "pause_seconds": 61.047000000000025,
+  "minimum_sampled_available_ram_bytes": 2383912960,
+  "minimum_sampled_disk_free_bytes": 37257924608,
+  "memory_samples": 7630,
+  "telemetry_gaps": 0,
+  "resource_pause_events": 1,
+  "replay_seconds": 8.296999999998661,
+  "replay_throughput": 12.052549114139586,
+  "replay_mean_latency_ms": 4.471469999916735,
+  "replay_p95_latency_ms": 5.403874999046819
+}

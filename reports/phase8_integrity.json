@@ -1,0 +1,17 @@
+{
+  "manifest_hash": "b080f0e63cf70fa5a78a9b531f781a7d6135e70e2abde72207281f7de875d4e1",
+  "n": 4000,
+  "allocation": {
+    "A": 2072,
+    "B": 1928
+  },
+  "unique_primary_observations": true,
+  "assignments_verified": true,
+  "no_missing_assignments": true,
+  "srm_chi_square": 5.184,
+  "srm_p_value": 0.022795786973538866,
+  "srm_alpha": 0.001,
+  "srm_anomaly": false,
+  "final_outcome_significance_tests_executed": false,
+  "all_completed": true
+}

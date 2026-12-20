@@ -1,0 +1,11 @@
+{
+  "phase": 8,
+  "source": "User explicitly approved Phase7 and instructed complete Phase8, all 4000 questions, unchanged frozen Phase6 design, DVC synchronization and GitHub publication; stop after Phase8",
+  "approved_phase7_commit": "dad61673d4508436b7c95630687fa8a5305b238f",
+  "design_sha256": "6f7520f815b6df0f67211f265883416e9981b27ef1a69c9956df2c8b20307a2b",
+  "final_sampling_authorized": true,
+  "final_inference_authorized": true,
+  "total_questions": 4000,
+  "progress_every_completed_questions": 100,
+  "stop_after_phase": 8
+}

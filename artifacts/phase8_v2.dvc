@@ -1,0 +1,6 @@
+outs:
+- md5: 3ca3a5e23578b51d8c49ac2e4abaf4d3.dir
+  size: 573170954
+  nfiles: 6305
+  hash: md5
+  path: phase8_v2

@@ -1,0 +1,551 @@
+{
+  "status": "aborted",
+  "phase8_complete": false,
+  "freeze": {
+    "provenance": {
+      "schema_version": 1,
+      "experiment_id": "o2_rag_ab_v1",
+      "salt": "o2_rag_ab_v1_seed42",
+      "design_sha256": "6f7520f815b6df0f67211f265883416e9981b27ef1a69c9956df2c8b20307a2b",
+      "pipeline_fingerprint": "457b5abd1355542e5f61f8fb7039d6b6ea2c561bd2906f4b479f519e213248b9",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "dataset_fingerprint": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+      "serving_sources": {
+        "src/rag_data/serving.py": "bac26b095960f08ae1edd774a0366cbbec8b4d00f7460395ecde335e14080998",
+        "scripts/serve.py": "50dd86ce66afbdb6515f534f5c586ffa58862e5c1505b3db1090d6240f34d6c6",
+        "configs/serving.json": "e0b8d8ffe64213cc048594c2e5dbd12abc2938a368056276cc3157d0651ba31e",
+        "configs/phase78_authorization.json": "d1c802b1a259eb028035993dc08fea4bd2de10d6c883ef45352ea071b5c060d1"
+      },
+      "assignment_version": "sha256_u64_v1",
+      "cache_schema_version": 1
+    },
+    "manifest_hash": "f0d104213912ec397f91339ee931c14bc55263a5de0bca34eef163b938177554",
+    "git_commit": "dad61673d4508436b7c95630687fa8a5305b238f",
+    "evaluator_sources": {
+      "scripts/final_experiment.py": "637d845952f877d268a8a11436c12115c2ffdbb89a2ea1c5697260e866654a4b",
+      "src/rag_data/traffic.py": "abc07e49dd50161ffb11607d33ffc907794980262ee305acc168cd2570f53a87",
+      "src/rag_data/answer_eval.py": "878f1787a7eeef1b45787fc773c17d0f73e4dd6f360295eef23c76b7e889ec44"
+    },
+    "inputs": {
+      "dataset_sha256": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+      "checked_sha256": {
+        "pilot.json": "dd7d3117dfe5283d682e66cab09df92f07de9030e9b050111ba716de81fafc5a",
+        "development.json": "695a7d852b2566dabd5d7cee276be347684ec8dc717b7bff544af915ddb80b9b",
+        "corpus.json": "f19026ff240181334d7bc35398a9a163b2b943e3840608c5570f3617d4ee4b17",
+        "raw_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+        "chunks.json": "632a58e34333d5331d0dc30b11cdaf2482fb2831eafedc9608c90c85734f23ed",
+        "embeddings.npy": "4b4f0538ead92a60ebb4d77f334d9b037e6b6d1a7123f684ebd200f352cf8088",
+        "manifest.json": "46dc07f5d3952b34cc64d9cad6e9a4972529266820b59321f4e23e565b0fa7f8"
+      },
+      "candidate_sha256_from_approved_manifest": "5fa6b876d1e638fbd3297d166213edbbf181d401a2bf60542dddf8fe3f4fd935",
+      "candidate_content_opened": false
+    },
+    "created_at": "2026-12-20T14:35:19.049032+00:00",
+    "experiment": "O2_RAG_Final_AB",
+    "sample_size": 4000,
+    "inference_retries": 0,
+    "authorization": {
+      "phase": 8,
+      "source": "User explicitly approved Phase7 and instructed complete Phase8, all 4000 questions, unchanged frozen Phase6 design, DVC synchronization and GitHub publication; stop after Phase8",
+      "approved_phase7_commit": "dad61673d4508436b7c95630687fa8a5305b238f",
+      "design_sha256": "6f7520f815b6df0f67211f265883416e9981b27ef1a69c9956df2c8b20307a2b",
+      "final_sampling_authorized": true,
+      "final_inference_authorized": true,
+      "total_questions": 4000,
+      "progress_every_completed_questions": 100,
+      "stop_after_phase": 8
+    },
+    "question_type_counts": {
+      "bridge": 3196,
+      "comparison": 804
+    }
+  },
+  "integrity": {
+    "status": "aborted",
+    "planned_sample_size": 4000,
+    "completed": 70,
+    "unexposed": 3930,
+    "allocation_planned": {
+      "B": 2052,
+      "A": 1948
+    },
+    "allocation_exposed": {
+      "B": 44,
+      "A": 26
+    },
+    "complete": false,
+    "valid_for_final_confirmatory_inference": false,
+    "completed_checksums_verified": 70,
+    "unique_primary_units": true,
+    "duplicate_primary_exposures": 0,
+    "primary_cache_hits": 0,
+    "missing_completed_results": 0,
+    "lost_inflight_results": 0,
+    "unchanged_pipeline_and_inputs": true,
+    "historical_files_preserved": 63,
+    "no_pilot_or_development_overlap": true,
+    "manifest_hash": "f0d104213912ec397f91339ee931c14bc55263a5de0bca34eef163b938177554",
+    "stopping_rule": {
+      "reason": "approved_resource_abort",
+      "at": "2026-12-20T14:38:59.676200+00:00",
+      "completed": 70,
+      "resources": {
+        "at": "2026-12-20T14:38:59.675187+00:00",
+        "ram_available_bytes": 441839616,
+        "disk_free_bytes": 28931477504,
+        "cpu_percent": 62.7
+      }
+    },
+    "final_srm_performed": false,
+    "srm_reason": "Final completed-experiment assignment audit was not reached",
+    "final_outcome_significance_tests_executed": false,
+    "primary_replay_performed": false,
+    "replay_reason": "Primary experiment aborted before completion",
+    "elapsed_seconds_to_abort": 119.241018
+  },
+  "metrics_exposed_only": {
+    "all": {
+      "all": {
+        "assigned": 70,
+        "completed": 70,
+        "resolved": 28,
+        "resolution_rate": 0.4,
+        "exact_match": 0.38571428571428573,
+        "mean_f1": 0.4818604411461554,
+        "refusal_rate": 0.02857142857142857,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1640.6274042863515,
+        "median_latency_ms": 1506.4158999994106,
+        "p95_latency_ms": 2818.8644299993025,
+        "mean_total_tokens": 3154.8,
+        "observed_mean_total_tokens": 3154.8,
+        "total_tokens": 220836,
+        "token_telemetry_n": 70,
+        "complete_token_telemetry_n": 70,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 7887.0,
+        "seconds_per_resolved": 4.101568510715879,
+        "termination_reasons": {
+          "final_answer": 43,
+          "answered": 25,
+          "refused": 1,
+          "insufficient_evidence": 1
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 216557,
+          "reported_n": 70,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 4279,
+          "reported_n": 70,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 90,
+          "reported_n": 70,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 171,
+          "reported_n": 70,
+          "lower_bound": false
+        }
+      },
+      "bridge": {
+        "assigned": 54,
+        "completed": 54,
+        "resolved": 19,
+        "resolution_rate": 0.35185185185185186,
+        "exact_match": 0.3333333333333333,
+        "mean_f1": 0.44222649778205336,
+        "refusal_rate": 0.018518518518518517,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1701.266570371108,
+        "median_latency_ms": 1538.0334000001312,
+        "p95_latency_ms": 3032.8781649997813,
+        "mean_total_tokens": 3274.777777777778,
+        "observed_mean_total_tokens": 3274.777777777778,
+        "total_tokens": 176838,
+        "token_telemetry_n": 54,
+        "complete_token_telemetry_n": 54,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 9307.263157894737,
+        "seconds_per_resolved": 4.835178673686307,
+        "termination_reasons": {
+          "final_answer": 34,
+          "answered": 19,
+          "refused": 1
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 173486,
+          "reported_n": 54,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 3352,
+          "reported_n": 54,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 71,
+          "reported_n": 54,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 133,
+          "reported_n": 54,
+          "lower_bound": false
+        }
+      },
+      "comparison": {
+        "assigned": 16,
+        "completed": 16,
+        "resolved": 9,
+        "resolution_rate": 0.5625,
+        "exact_match": 0.5625,
+        "mean_f1": 0.615625,
+        "refusal_rate": 0.0625,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1435.970218750299,
+        "median_latency_ms": 1377.5695000003907,
+        "p95_latency_ms": 2232.0917499982897,
+        "mean_total_tokens": 2749.875,
+        "observed_mean_total_tokens": 2749.875,
+        "total_tokens": 43998,
+        "token_telemetry_n": 16,
+        "complete_token_telemetry_n": 16,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 4888.666666666667,
+        "seconds_per_resolved": 2.552835944444976,
+        "termination_reasons": {
+          "final_answer": 9,
+          "answered": 6,
+          "insufficient_evidence": 1
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 43071,
+          "reported_n": 16,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 927,
+          "reported_n": 16,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 19,
+          "reported_n": 16,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 38,
+          "reported_n": 16,
+          "lower_bound": false
+        }
+      }
+    },
+    "A": {
+      "all": {
+        "assigned": 26,
+        "completed": 26,
+        "resolved": 12,
+        "resolution_rate": 0.46153846153846156,
+        "exact_match": 0.46153846153846156,
+        "mean_f1": 0.5661172161172161,
+        "refusal_rate": 0.038461538461538464,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1098.7997346159177,
+        "median_latency_ms": 1061.1929500009865,
+        "p95_latency_ms": 1412.696749999668,
+        "mean_total_tokens": 1405.6923076923076,
+        "observed_mean_total_tokens": 1405.6923076923076,
+        "total_tokens": 36548,
+        "token_telemetry_n": 26,
+        "complete_token_telemetry_n": 26,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 3045.6666666666665,
+        "seconds_per_resolved": 2.3807327583344886,
+        "termination_reasons": {
+          "answered": 25,
+          "refused": 1
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 35818,
+          "reported_n": 26,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 730,
+          "reported_n": 26,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 26,
+          "reported_n": 26,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 26,
+          "reported_n": 26,
+          "lower_bound": false
+        }
+      },
+      "bridge": {
+        "assigned": 20,
+        "completed": 20,
+        "resolved": 8,
+        "resolution_rate": 0.4,
+        "exact_match": 0.4,
+        "mean_f1": 0.535952380952381,
+        "refusal_rate": 0.05,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1120.096310000372,
+        "median_latency_ms": 1087.1871999988798,
+        "p95_latency_ms": 1442.9860899996131,
+        "mean_total_tokens": 1392.2,
+        "observed_mean_total_tokens": 1392.2,
+        "total_tokens": 27844,
+        "token_telemetry_n": 20,
+        "complete_token_telemetry_n": 20,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 3480.5,
+        "seconds_per_resolved": 2.8002407750009297,
+        "termination_reasons": {
+          "answered": 19,
+          "refused": 1
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 27273,
+          "reported_n": 20,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 571,
+          "reported_n": 20,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 20,
+          "reported_n": 20,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 20,
+          "reported_n": 20,
+          "lower_bound": false
+        }
+      },
+      "comparison": {
+        "assigned": 6,
+        "completed": 6,
+        "resolved": 4,
+        "resolution_rate": 0.6666666666666666,
+        "exact_match": 0.6666666666666666,
+        "mean_f1": 0.6666666666666666,
+        "refusal_rate": 0.0,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1027.811150001071,
+        "median_latency_ms": 1011.5891000023112,
+        "p95_latency_ms": 1144.6450750008808,
+        "mean_total_tokens": 1450.6666666666667,
+        "observed_mean_total_tokens": 1450.6666666666667,
+        "total_tokens": 8704,
+        "token_telemetry_n": 6,
+        "complete_token_telemetry_n": 6,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 2176.0,
+        "seconds_per_resolved": 1.5417167250016064,
+        "termination_reasons": {
+          "answered": 6
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 8545,
+          "reported_n": 6,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 159,
+          "reported_n": 6,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 6,
+          "reported_n": 6,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 6,
+          "reported_n": 6,
+          "lower_bound": false
+        }
+      }
+    },
+    "B": {
+      "all": {
+        "assigned": 44,
+        "completed": 44,
+        "resolved": 16,
+        "resolution_rate": 0.36363636363636365,
+        "exact_match": 0.3409090909090909,
+        "mean_f1": 0.4320723468450742,
+        "refusal_rate": 0.022727272727272728,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1960.7983000006986,
+        "median_latency_ms": 1796.3314000007813,
+        "p95_latency_ms": 3214.391114998944,
+        "mean_total_tokens": 4188.363636363636,
+        "observed_mean_total_tokens": 4188.363636363636,
+        "total_tokens": 184288,
+        "token_telemetry_n": 44,
+        "complete_token_telemetry_n": 44,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 11518.0,
+        "seconds_per_resolved": 5.3921953250019214,
+        "termination_reasons": {
+          "final_answer": 43,
+          "insufficient_evidence": 1
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 180739,
+          "reported_n": 44,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 3549,
+          "reported_n": 44,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 64,
+          "reported_n": 44,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 145,
+          "reported_n": 44,
+          "lower_bound": false
+        }
+      },
+      "bridge": {
+        "assigned": 34,
+        "completed": 34,
+        "resolved": 11,
+        "resolution_rate": 0.3235294117647059,
+        "exact_match": 0.29411764705882354,
+        "mean_f1": 0.3870936253289194,
+        "refusal_rate": 0.0,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 2043.1314294127171,
+        "median_latency_ms": 1841.5563500020653,
+        "p95_latency_ms": 3324.459369999749,
+        "mean_total_tokens": 4382.176470588235,
+        "observed_mean_total_tokens": 4382.176470588235,
+        "total_tokens": 148994,
+        "token_telemetry_n": 34,
+        "complete_token_telemetry_n": 34,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 13544.90909090909,
+        "seconds_per_resolved": 6.315133509093854,
+        "termination_reasons": {
+          "final_answer": 34
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 146213,
+          "reported_n": 34,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 2781,
+          "reported_n": 34,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 51,
+          "reported_n": 34,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 113,
+          "reported_n": 34,
+          "lower_bound": false
+        }
+      },
+      "comparison": {
+        "assigned": 10,
+        "completed": 10,
+        "resolved": 5,
+        "resolution_rate": 0.5,
+        "exact_match": 0.5,
+        "mean_f1": 0.585,
+        "refusal_rate": 0.1,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1680.8656599998358,
+        "median_latency_ms": 1573.1894000018656,
+        "p95_latency_ms": 2288.372289997278,
+        "mean_total_tokens": 3529.4,
+        "observed_mean_total_tokens": 3529.4,
+        "total_tokens": 35294,
+        "token_telemetry_n": 10,
+        "complete_token_telemetry_n": 10,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 7058.8,
+        "seconds_per_resolved": 3.3617313199996715,
+        "termination_reasons": {
+          "final_answer": 9,
+          "insufficient_evidence": 1
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 34526,
+          "reported_n": 10,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 768,
+          "reported_n": 10,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 13,
+          "reported_n": 10,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 32,
+          "reported_n": 10,
+          "lower_bound": false
+        }
+      }
+    }
+  },
+  "metric_denominator": "Only the 70 actually exposed units; not a completed 4000-unit final experiment",
+  "final_inference_not_valid": true,
+  "simulated_satisfaction_only": true
+}

@@ -1,0 +1,23 @@
+{
+  "status": "passed_after_approved_512MiB_amendment",
+  "planned": 4000,
+  "allocation": {
+    "A": 2072,
+    "B": 1928
+  },
+  "manifest_hash": "87d14108628470624790b48b3dcd2761344036d2bb3f416e67ab7ec42244ee16",
+  "original_70_preserved": true,
+  "scientific_configuration_unchanged": true,
+  "full_preflight_tests_passed": 202,
+  "additional_resume_tests_passed": 2,
+  "soak_requests_before_resource_stop": 30,
+  "required_sustained_available_ram_bytes": 3221225472,
+  "model_settings_not_changed": true,
+  "backend_documented_default_prompt_cache_MiB": 8192,
+  "primary_exposures_at_preflight": 0,
+  "active_manifest_hash": "b080f0e63cf70fa5a78a9b531f781a7d6135e70e2abde72207281f7de875d4e1",
+  "approved_cache_cap_MiB": 512,
+  "uncached_loaded_soak_requests": 56,
+  "stable_headroom_verified": true,
+  "progress_source": "artifacts/phase8_v2/checkpoint.json"
+}

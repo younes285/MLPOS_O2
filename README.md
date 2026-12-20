@@ -3,16 +3,61 @@
 Official GitHub repository: [younes285/MLPOS_O2](https://github.com/younes285/MLPOS_O2).
 The local project directory and Python package retain the name `rag-ab-testing-mlops`.
 
-University project O2 will compare Classic RAG and Agentic RAG using HotpotQA.
+University project O2 compares Classic RAG and Agentic RAG using HotpotQA.
 Phase 1 data preparation, Phase 1.1 remote verification, Phase 2 retrieval
 infrastructure/evaluation, Classic RAG (Phase 3), Agentic RAG (Phase 4), and offline
-pilot evaluation with MLflow tracking (Phase 5) are implemented. The 4,000-question
-candidate pool is not the final experiment sample; future power analysis will determine that size.
+pilot evaluation with MLflow tracking (Phase 5) are implemented. Phase 6 fixed the
+final sample at 4,000 questions; Phase 8 version 2 has completed that full experiment.
 The paired development comparison is separate from the later randomized A/B experiment.
 Phase 7 adds validated local API serving, sticky assignment and persistent answer caching.
-Phase 7 is complete and published. The latest user instruction limits work to
-Phase 7 only: Phase 8 traffic execution is paused. No final candidate questions
-have been opened or run. Final outcome analysis and monitoring remain deferred.
+Phase 7 is published. Phase 8 execution and descriptive evaluation are complete;
+final outcome significance analysis and monitoring remain deferred. Stop after Phase 8.
+
+## Phase 8 completed experiment
+
+See [the full report](reports/phase8_ab_experiment.md),
+[machine-readable results](reports/phase8_v2_summary.json), and
+[integrity checks](reports/phase8_v2_validation.json).
+
+| Variant | Assigned/completed | Resolved | Resolution | EM | Mean F1 | Mean latency | Mean tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A: Classic RAG | 2,072 | 864 | 41.70% | 37.84% | 0.4838 | 1.098 s | 1,399.71 |
+| B: Agentic RAG | 1,928 | 790 | 40.98% | 37.29% | 0.4805 | 2.267 s | 4,394.46 |
+
+All 4,000 questions received only their sticky assigned variant, with no primary
+cache hits, duplicates, lost outcomes, operational failures or budget violations.
+There were 3,786 answered, 198 refused and 16 invalid outputs; every assigned unit
+remains in its denominator. Complete model-reported consumption was **11,372,721 tokens**.
+Primary wall time was **2 h 7 min 24 s**; the single 61-second pause was the initial
+resource-stability check. All **208 final tests passed**, including real integrations.
+The first host-context test failure and its correction are retained in the report.
+
+The separate 100-question replay consumed zero new model tokens/calls and is excluded
+from the primary sample. The final SRM allocation check found no anomaly at the
+preplanned .001 threshold. No final outcome hypothesis test or deployment recommendation
+has been performed; satisfaction is an EM/F1 proxy, not human feedback.
+
+The original 70-question RAM-aborted run remains preserved. The user approved a fresh
+4,000-question replication and a shared **512 MiB backend RAM prompt-cache cap** before
+primary exposure; weights, prompts, context, sampling, resolution thresholds, scientific
+guardrails and statistical tests stayed unchanged. The capped runtime and resource
+pause/resume protocol are versioned. Prior exposure of 70 questions is disclosed, and
+their old results are excluded: this is a fixed-benchmark replication, not a wholly
+untouched holdout. Historical/pilot timings used different runtime cache conditions.
+
+```powershell
+$env:PYTHONPATH = 'src'
+uv run --locked dvc pull --remote dagshub
+uv run --locked python scripts/verify_v2.py --snapshot
+uv run --locked python scripts/report_v2.py
+```
+
+Snapshots: `artifacts/phase8.dvc` (original abort),
+`artifacts/phase8_recovery_review.dvc` (preservation archive/diagnostics), and
+`artifacts/phase8_v2.dvc` (completed experiment, trajectories, resources, tests and
+MLflow backup). `O2_RAG_Final_AB_v2` has separate A/B/overall MLflow runs; all prior
+experiments remain intact. The local API was stopped after replay to release memory
+for final validation. Do not regenerate manifests or rerun completed primary requests.
 
 ## Phase 7 serving
 
@@ -34,11 +79,15 @@ uv run --locked python scripts/smoke_serving.py
 The `original` result preserves inference measurements; cache-hit delivery counters
 are zero. Duplicate deliveries never become independent observations. Runtime SQLite,
 local memory and credentials stay ignored; share reviewed snapshots through DVC.
-The earlier authorization is recorded against the unchanged Phase 6 design in
-`configs/phase78_authorization.json`; the latest Phase 7-only instruction supersedes
-its Phase 8 scope. Do not launch Phase 8 without a new user instruction.
+Historical authorization is recorded in `configs/phase78_authorization.json`.
+The later explicit Phase 8 approvals and the capped-runtime amendment are recorded
+in `configs/recovery_v2.json`, `configs/backend_memory_v2.json` and the Phase 8 reports.
+Any further experiment requires a new instruction; do not start Phase 9.
 
 ## Phase 6 proposed experiment design and power analysis
+
+This section preserves the historical planning proposal. Later user approvals and
+the version-2 runtime amendment govern the completed Phase 8 experiment above.
 
 The proposed design is `o2_rag_ab_v1`: one unique question per unique simulated
 user, 50/50 sticky user assignment, fixed horizon of **4,000 total requests**.

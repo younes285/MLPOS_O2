@@ -1,0 +1,36 @@
+{
+  "status": "explicitly_approved_applied_and_loaded_soak_validated_before_primary",
+  "reason": "Loaded development-only soak crossed the preventive RAM floor after 30 non-primary requests; zero version-2 primary exposures",
+  "proposed_change": {
+    "backend_ram_prompt_cache_max_MiB": 512,
+    "applies_identically_to": [
+      "A",
+      "B"
+    ],
+    "documented_backend_default_MiB": 8192,
+    "backend_option": "--cache-ram",
+    "requires_actual_runtime_limit_verification": true,
+    "requires_loaded_soak_revalidation": true,
+    "primary_launch_permitted_only_after_all_resource_gates_pass": true
+  },
+  "unchanged": [
+    "model weights and digest",
+    "prompts",
+    "retrieval corpus, embeddings and settings",
+    "context and generation parameters",
+    "agent limits",
+    "4000-question cohort and order",
+    "existing sticky assignments A2072/B1928",
+    "primary metric, thresholds and scientific guardrails",
+    "statistical tests and analysis plan",
+    "original aborted run evidence"
+  ],
+  "existing_assignment_manifest_hash": "87d14108628470624790b48b3dcd2761344036d2bb3f416e67ab7ec42244ee16",
+  "amendment_handling": "Preserve the original pre-exposure freeze and manifest; version any approved runtime/provenance amendment before first primary exposure; keep every question/user/assignment unchanged",
+  "comparability_note": "Runtime caching can change latency and compute reuse. Report the cap and do not describe version-1/pilot timing differences as solely a RAG-variant effect.",
+  "safety_requirements": "Do not lower the approved RAM headroom gate or alter model settings to force execution. If the capped backend still fails the loaded soak, keep primary traffic paused.",
+  "backend_setting_changed": true,
+  "new_primary_exposures_at_amendment": 0,
+  "active_manifest_hash": "b080f0e63cf70fa5a78a9b531f781a7d6135e70e2abde72207281f7de875d4e1",
+  "assignments_unchanged": true
+}

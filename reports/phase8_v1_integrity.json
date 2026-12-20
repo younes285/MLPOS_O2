@@ -1,0 +1,43 @@
+{
+  "status": "aborted",
+  "planned_sample_size": 4000,
+  "completed": 70,
+  "unexposed": 3930,
+  "allocation_planned": {
+    "B": 2052,
+    "A": 1948
+  },
+  "allocation_exposed": {
+    "B": 44,
+    "A": 26
+  },
+  "complete": false,
+  "valid_for_final_confirmatory_inference": false,
+  "completed_checksums_verified": 70,
+  "unique_primary_units": true,
+  "duplicate_primary_exposures": 0,
+  "primary_cache_hits": 0,
+  "missing_completed_results": 0,
+  "lost_inflight_results": 0,
+  "unchanged_pipeline_and_inputs": true,
+  "historical_files_preserved": 63,
+  "no_pilot_or_development_overlap": true,
+  "manifest_hash": "f0d104213912ec397f91339ee931c14bc55263a5de0bca34eef163b938177554",
+  "stopping_rule": {
+    "reason": "approved_resource_abort",
+    "at": "2026-12-20T14:38:59.676200+00:00",
+    "completed": 70,
+    "resources": {
+      "at": "2026-12-20T14:38:59.675187+00:00",
+      "ram_available_bytes": 441839616,
+      "disk_free_bytes": 28931477504,
+      "cpu_percent": 62.7
+    }
+  },
+  "final_srm_performed": false,
+  "srm_reason": "Final completed-experiment assignment audit was not reached",
+  "final_outcome_significance_tests_executed": false,
+  "primary_replay_performed": false,
+  "replay_reason": "Primary experiment aborted before completion",
+  "elapsed_seconds_to_abort": 119.241018
+}

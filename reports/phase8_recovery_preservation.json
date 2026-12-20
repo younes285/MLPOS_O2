@@ -1,0 +1,23 @@
+{
+  "original_payload_files": 219,
+  "original_payload_bytes": 41643125,
+  "all_original_hashes_unchanged": true,
+  "archive": "artifacts/phase8_recovery_review/aborted_run_evidence.zip",
+  "archive_sha256": "91dc98702978f870fac1f3f18096f7511ab612cd5a8681ea73931fc01f112f8c",
+  "archive_bytes": 7288797,
+  "archive_entries": 231,
+  "archive_crc_and_per_entry_sha256_verified": true,
+  "credentials_scanned_clean": true,
+  "sqlite_integrity": "ok",
+  "primary_assigned": 70,
+  "primary_completed": 70,
+  "lost_inflight": 0,
+  "planned_manifest": 4000,
+  "unexposed": 3930,
+  "first_assignment": "2026-12-20T14:37:00.435182+00:00",
+  "last_completion": "2026-12-20T14:38:59.637802+00:00",
+  "original_abort_record_unchanged": true,
+  "existing_DVC_pointer_unchanged": true,
+  "new_inference_calls": 0,
+  "new_experiment_launched": false
+}

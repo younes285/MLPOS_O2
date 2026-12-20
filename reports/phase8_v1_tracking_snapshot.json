@@ -1,0 +1,10 @@
+{
+  "database": ".mlflow\\mlflow.db",
+  "artifact_store": ".mlflow/artifacts",
+  "snapshot": "artifacts\\phase8\\mlflow_snapshot",
+  "tracking_uri": "sqlite:///C:/Users/mosta/OneDrive/Desktop/MLOPS/rag-ab-testing-mlops/.mlflow/mlflow.db",
+  "relocation_note": "Artifact URIs in the SQLite snapshot reference this original workspace. On another path, re-log the versioned results with the CLI into a fresh local store.",
+  "snapshot_files": 81,
+  "historical_runs_preserved": 11,
+  "new_runs": 3
+}

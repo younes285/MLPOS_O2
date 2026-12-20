@@ -1,0 +1,54 @@
+{
+  "phase": 8,
+  "experiment": "o2_rag_ab_v2",
+  "remote": "dagshub",
+  "destination": "https://dagshub.com/younes285/MLPOS_O2.dvc",
+  "targets": {
+    "artifacts/phase8.dvc": {
+      "md5": "2959450f23c1f1d139e8b77331cadd20.dir",
+      "size": 41643125,
+      "nfiles": 219
+    },
+    "artifacts/phase8_recovery_review.dvc": {
+      "md5": "d62765daa4ebcd7fd8998587ef65ca8d.dir",
+      "size": 7297678,
+      "nfiles": 4
+    },
+    "artifacts/phase8_v2.dvc": {
+      "md5": "3ca3a5e23578b51d8c49ac2e4abaf4d3.dir",
+      "size": 573170954,
+      "nfiles": 6305
+    }
+  },
+  "reviewed_total_files": 6528,
+  "reviewed_total_bytes": 622111757,
+  "local_status": {},
+  "cloud_status": {},
+  "baseline_and_all_prior_targets_synchronized": true,
+  "remote_metadata_readback": [
+    {
+      "file": "manifest.json",
+      "bytes": 1160138,
+      "sha256": "b5deb8ef006f39750c378780ca3f87580261d936757b904f2dfb5a741bde7bef",
+      "verified": true
+    },
+    {
+      "file": "validation.json",
+      "bytes": 1322,
+      "sha256": "9554e5090d2ab592b34dbcf2ea872d34c96be4c779dd34d720d1efd60349ff87",
+      "verified": true
+    },
+    {
+      "file": "runtime_summary.json",
+      "bytes": 652,
+      "sha256": "498b136af00c7a76dc1718300c9a73221d3bca1ac92715b8178b5bfba4adf645",
+      "verified": true
+    }
+  ],
+  "credentials_or_secrets_detected": false,
+  "preserved_original_abort": true,
+  "primary_sample": 4000,
+  "all_tests_passed": 208,
+  "final_outcome_significance_tests_performed": false,
+  "phase9_started": false
+}

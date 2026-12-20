@@ -1,0 +1,585 @@
+{
+  "status": "complete",
+  "phase8_complete": true,
+  "experiment_id": "o2_rag_ab_v2",
+  "freeze": {
+    "created_at": "2026-12-20T18:31:30.935986+00:00",
+    "git_commit": "dad61673d4508436b7c95630687fa8a5305b238f",
+    "provenance": {
+      "schema_version": 1,
+      "experiment_id": "o2_rag_ab_v2",
+      "salt": "o2_rag_ab_v2_seed42",
+      "design_sha256": "6f7520f815b6df0f67211f265883416e9981b27ef1a69c9956df2c8b20307a2b",
+      "pipeline_fingerprint": "457b5abd1355542e5f61f8fb7039d6b6ea2c561bd2906f4b479f519e213248b9",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "dataset_fingerprint": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+      "serving_sources": {
+        "src/rag_data/serving.py": "bac26b095960f08ae1edd774a0366cbbec8b4d00f7460395ecde335e14080998",
+        "scripts/serve.py": "50dd86ce66afbdb6515f534f5c586ffa58862e5c1505b3db1090d6240f34d6c6",
+        "configs/serving.json": "e0b8d8ffe64213cc048594c2e5dbd12abc2938a368056276cc3157d0651ba31e",
+        "configs/phase78_authorization.json": "d1c802b1a259eb028035993dc08fea4bd2de10d6c883ef45352ea071b5c060d1"
+      },
+      "assignment_version": "sha256_u64_v1",
+      "cache_schema_version": 1,
+      "v2_design_sha256": "c82e1ae93f7bb202d5e81273006975e129bed5231db0525df52f8bd63eb9a9d9",
+      "recovery_protocol_sha256": "d933c3ba8b2959d45bd831c5b342dea10f525df203b6eb2368b04bce9b9966bf",
+      "backend_memory_config_sha256": "3d59e0e2fed9f7b354c818a590c0bf8486c5410389b2dcb8c08ccec28879684a",
+      "ram_prompt_cache_max_MiB": 512,
+      "v2_sources": {
+        "scripts/serve_v2.py": "6fcd5207c2e879e2c24030ba69264c70a93a339ea48e06b15cc28ddbfad4143f",
+        "src/rag_data/resource_control.py": "d3f206b6fb40d26d2f185f29f7a90a9506179830cd2e3c6ab27a2e66faa60731"
+      },
+      "previous_outcomes_excluded": true,
+      "prior_question_exposure_disclosed": 70
+    },
+    "inputs": {
+      "dataset_sha256": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+      "checked_sha256": {
+        "pilot.json": "dd7d3117dfe5283d682e66cab09df92f07de9030e9b050111ba716de81fafc5a",
+        "development.json": "695a7d852b2566dabd5d7cee276be347684ec8dc717b7bff544af915ddb80b9b",
+        "corpus.json": "f19026ff240181334d7bc35398a9a163b2b943e3840608c5570f3617d4ee4b17",
+        "raw_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+        "chunks.json": "632a58e34333d5331d0dc30b11cdaf2482fb2831eafedc9608c90c85734f23ed",
+        "embeddings.npy": "4b4f0538ead92a60ebb4d77f334d9b037e6b6d1a7123f684ebd200f352cf8088",
+        "manifest.json": "46dc07f5d3952b34cc64d9cad6e9a4972529266820b59321f4e23e565b0fa7f8"
+      },
+      "candidate_sha256_from_approved_manifest": "5fa6b876d1e638fbd3297d166213edbbf181d401a2bf60542dddf8fe3f4fd935",
+      "candidate_content_opened": false
+    },
+    "manifest_hash": "b080f0e63cf70fa5a78a9b531f781a7d6135e70e2abde72207281f7de875d4e1",
+    "execution_sources": {
+      "scripts/final_v2.py": "a752cd9ab20e12b6814fcd3619e18e333328c5c463e73dfde7fd667e412c05d4",
+      "scripts/serve_v2.py": "6fcd5207c2e879e2c24030ba69264c70a93a339ea48e06b15cc28ddbfad4143f",
+      "src/rag_data/resource_control.py": "d3f206b6fb40d26d2f185f29f7a90a9506179830cd2e3c6ab27a2e66faa60731",
+      "src/rag_data/traffic.py": "abc07e49dd50161ffb11607d33ffc907794980262ee305acc168cd2570f53a87",
+      "src/rag_data/serving.py": "bac26b095960f08ae1edd774a0366cbbec8b4d00f7460395ecde335e14080998",
+      "src/rag_data/answer_eval.py": "878f1787a7eeef1b45787fc773c17d0f73e4dd6f360295eef23c76b7e889ec44",
+      "configs/recovery_v2.json": "d933c3ba8b2959d45bd831c5b342dea10f525df203b6eb2368b04bce9b9966bf",
+      "configs/ab_experiment_v2.yaml": "c82e1ae93f7bb202d5e81273006975e129bed5231db0525df52f8bd63eb9a9d9",
+      "configs/backend_memory_v2.json": "3d59e0e2fed9f7b354c818a590c0bf8486c5410389b2dcb8c08ccec28879684a"
+    },
+    "prior_exposure": 70,
+    "prior_results_excluded": true,
+    "approved_rerun_all_4000": true,
+    "untouched_holdout": false,
+    "scientific_design_source": "configs/ab_experiment.yaml",
+    "recovery_protocol": {
+      "schema_version": 1,
+      "experiment_id": "o2_rag_ab_v2",
+      "assignment_salt": "o2_rag_ab_v2_seed42",
+      "namespace": "o2-rag-ab-v2",
+      "database": ".serving/v2_capped/requests.sqlite3",
+      "port": 8001,
+      "sample_seconds": 1,
+      "telemetry_gap_seconds": 5,
+      "warning_ram_bytes": 1610612736,
+      "warning_duration_seconds": 5,
+      "critical_ram_bytes": 536870912,
+      "critical_duration_seconds": 60,
+      "disk_floor_bytes": 2147483648,
+      "resume_ram_bytes": 3221225472,
+      "resume_stable_seconds": 60,
+      "max_incident_pause_seconds": 86400,
+      "max_cumulative_pause_seconds": 259200,
+      "request_timeout_seconds": 315,
+      "request_deadline_seconds": 300,
+      "inference_retries": 0,
+      "progress_every": 100,
+      "authorization": "User explicitly selected a new 4000-question experiment with fresh assignments and responses, including reevaluation of the previous 70, after receiving the recovery proposal",
+      "previous_run": "artifacts/phase8",
+      "previous_outcomes_excluded": true,
+      "previous_70_question_exposure_disclosed": true,
+      "untouched_holdout": false,
+      "stop_after_phase": 8
+    },
+    "previous_manifest_hash": "87d14108628470624790b48b3dcd2761344036d2bb3f416e67ab7ec42244ee16",
+    "runtime_amendment": {
+      "schema_version": 1,
+      "approved": true,
+      "authorization": "User explicitly approved the 512 MiB backend RAM-cache cap and revalidation before execution",
+      "ram_prompt_cache_max_MiB": 512,
+      "environment_variable": "LLAMA_ARG_CACHE_RAM",
+      "applies_to_both_variants": true,
+      "weights_prompts_generation_context_unchanged": true,
+      "prior_timing_conditions_differ_disclosed": true,
+      "attestation_file": ".serving/v2_capped/backend_cap_runtime.json"
+    }
+  },
+  "integrity": {
+    "manifest_hash": "b080f0e63cf70fa5a78a9b531f781a7d6135e70e2abde72207281f7de875d4e1",
+    "n": 4000,
+    "allocation": {
+      "A": 2072,
+      "B": 1928
+    },
+    "unique_primary_observations": true,
+    "assignments_verified": true,
+    "no_missing_assignments": true,
+    "srm_chi_square": 5.184,
+    "srm_p_value": 0.022795786973538866,
+    "srm_alpha": 0.001,
+    "srm_anomaly": false,
+    "final_outcome_significance_tests_executed": false,
+    "all_completed": true
+  },
+  "metrics": {
+    "all": {
+      "all": {
+        "assigned": 4000,
+        "completed": 4000,
+        "resolved": 1654,
+        "resolution_rate": 0.4135,
+        "exact_match": 0.37575,
+        "mean_f1": 0.48221334595369364,
+        "refusal_rate": 0.0495,
+        "invalid_output_rate": 0.004,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1661.3273959500084,
+        "median_latency_ms": 1339.826350000294,
+        "p95_latency_ms": 3237.0223349999824,
+        "mean_total_tokens": 2843.18025,
+        "observed_mean_total_tokens": 2843.18025,
+        "total_tokens": 11372721,
+        "token_telemetry_n": 4000,
+        "complete_token_telemetry_n": 4000,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 6875.889359129384,
+        "seconds_per_resolved": 4.017720425513936,
+        "termination_reasons": {
+          "answered": 1878,
+          "final_answer": 1908,
+          "refused": 191,
+          "insufficient_evidence": 7,
+          "llm_call_limit": 13,
+          "invalid_output": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 11154915,
+          "reported_n": 4000,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 217806,
+          "reported_n": 4000,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 5184,
+          "reported_n": 4000,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 8563,
+          "reported_n": 4000,
+          "lower_bound": false
+        }
+      },
+      "bridge": {
+        "assigned": 3196,
+        "completed": 3196,
+        "resolved": 1219,
+        "resolution_rate": 0.3814142678347935,
+        "exact_match": 0.34136420525657074,
+        "mean_f1": 0.45460111954729177,
+        "refusal_rate": 0.041614518147684604,
+        "invalid_output_rate": 0.004067584480600751,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1683.5472928035158,
+        "median_latency_ms": 1353.2713999993575,
+        "p95_latency_ms": 3264.5763000002717,
+        "mean_total_tokens": 2890.5384856070086,
+        "observed_mean_total_tokens": 2890.5384856070086,
+        "total_tokens": 9238161,
+        "token_telemetry_n": 3196,
+        "complete_token_telemetry_n": 3196,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 7578.474979491386,
+        "seconds_per_resolved": 4.4139599243642635,
+        "termination_reasons": {
+          "answered": 1513,
+          "final_answer": 1537,
+          "refused": 130,
+          "llm_call_limit": 10,
+          "insufficient_evidence": 3,
+          "invalid_output": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 9063312,
+          "reported_n": 3196,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 174849,
+          "reported_n": 3196,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 4134,
+          "reported_n": 3196,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 6848,
+          "reported_n": 3196,
+          "lower_bound": false
+        }
+      },
+      "comparison": {
+        "assigned": 804,
+        "completed": 804,
+        "resolved": 435,
+        "resolution_rate": 0.5410447761194029,
+        "exact_match": 0.5124378109452736,
+        "mean_f1": 0.5919753802756557,
+        "refusal_rate": 0.08084577114427861,
+        "invalid_output_rate": 0.0037313432835820895,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1573.0005422885538,
+        "median_latency_ms": 1197.7656000001389,
+        "p95_latency_ms": 3052.5033549998147,
+        "mean_total_tokens": 2654.9253731343283,
+        "observed_mean_total_tokens": 2654.9253731343283,
+        "total_tokens": 2134560,
+        "token_telemetry_n": 804,
+        "complete_token_telemetry_n": 804,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 4907.0344827586205,
+        "seconds_per_resolved": 2.907338933333324,
+        "termination_reasons": {
+          "answered": 365,
+          "final_answer": 371,
+          "refused": 61,
+          "insufficient_evidence": 4,
+          "llm_call_limit": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 2091603,
+          "reported_n": 804,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 42957,
+          "reported_n": 804,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 1050,
+          "reported_n": 804,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 1715,
+          "reported_n": 804,
+          "lower_bound": false
+        }
+      }
+    },
+    "A": {
+      "all": {
+        "assigned": 2072,
+        "completed": 2072,
+        "resolved": 864,
+        "resolution_rate": 0.416988416988417,
+        "exact_match": 0.3783783783783784,
+        "mean_f1": 0.48376164075571687,
+        "refusal_rate": 0.09218146718146718,
+        "invalid_output_rate": 0.0014478764478764478,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1098.1182679054157,
+        "median_latency_ms": 1077.050250000184,
+        "p95_latency_ms": 1409.7047000001567,
+        "mean_total_tokens": 1399.7084942084941,
+        "observed_mean_total_tokens": 1399.7084942084941,
+        "total_tokens": 2900196,
+        "token_telemetry_n": 2072,
+        "complete_token_telemetry_n": 2072,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 3356.7083333333335,
+        "seconds_per_resolved": 2.6334502906250257,
+        "termination_reasons": {
+          "answered": 1878,
+          "refused": 191,
+          "invalid_output": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 2844700,
+          "reported_n": 2072,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 55496,
+          "reported_n": 2072,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 2072,
+          "reported_n": 2072,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 2072,
+          "reported_n": 2072,
+          "lower_bound": false
+        }
+      },
+      "bridge": {
+        "assigned": 1646,
+        "completed": 1646,
+        "resolved": 645,
+        "resolution_rate": 0.39185905224787365,
+        "exact_match": 0.3487241798298906,
+        "mean_f1": 0.4627200604136019,
+        "refusal_rate": 0.07897934386391252,
+        "invalid_output_rate": 0.0018226002430133657,
+        "error_rate": 0.0,
+        "mean_latency_ms": 1125.2577521871308,
+        "median_latency_ms": 1102.412550000281,
+        "p95_latency_ms": 1428.2110999999986,
+        "mean_total_tokens": 1427.3207776427703,
+        "observed_mean_total_tokens": 1427.3207776427703,
+        "total_tokens": 2349370,
+        "token_telemetry_n": 1646,
+        "complete_token_telemetry_n": 1646,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 3642.4341085271317,
+        "seconds_per_resolved": 2.871588000155071,
+        "termination_reasons": {
+          "answered": 1513,
+          "refused": 130,
+          "invalid_output": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 2305121,
+          "reported_n": 1646,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 44249,
+          "reported_n": 1646,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 1646,
+          "reported_n": 1646,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 1646,
+          "reported_n": 1646,
+          "lower_bound": false
+        }
+      },
+      "comparison": {
+        "assigned": 426,
+        "completed": 426,
+        "resolved": 219,
+        "resolution_rate": 0.5140845070422535,
+        "exact_match": 0.49295774647887325,
+        "mean_f1": 0.5650631460212632,
+        "refusal_rate": 0.1431924882629108,
+        "invalid_output_rate": 0.0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 993.2553779342811,
+        "median_latency_ms": 979.3389000003572,
+        "p95_latency_ms": 1218.4687000005852,
+        "mean_total_tokens": 1293.018779342723,
+        "observed_mean_total_tokens": 1293.018779342723,
+        "total_tokens": 550826,
+        "token_telemetry_n": 426,
+        "complete_token_telemetry_n": 426,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 2515.187214611872,
+        "seconds_per_resolved": 1.9320858036529838,
+        "termination_reasons": {
+          "answered": 365,
+          "refused": 61
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 539579,
+          "reported_n": 426,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 11247,
+          "reported_n": 426,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 426,
+          "reported_n": 426,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 426,
+          "reported_n": 426,
+          "lower_bound": false
+        }
+      }
+    },
+    "B": {
+      "all": {
+        "assigned": 1928,
+        "completed": 1928,
+        "resolved": 790,
+        "resolution_rate": 0.40975103734439833,
+        "exact_match": 0.3729253112033195,
+        "mean_f1": 0.4805494108759963,
+        "refusal_rate": 0.0036307053941908715,
+        "invalid_output_rate": 0.006742738589211619,
+        "error_rate": 0.0,
+        "mean_latency_ms": 2266.601936047725,
+        "median_latency_ms": 2111.152299999958,
+        "p95_latency_ms": 3624.6186299998267,
+        "mean_total_tokens": 4394.463174273859,
+        "observed_mean_total_tokens": 4394.463174273859,
+        "total_tokens": 8472525,
+        "token_telemetry_n": 1928,
+        "complete_token_telemetry_n": 1928,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 10724.715189873417,
+        "seconds_per_resolved": 5.531656370506347,
+        "termination_reasons": {
+          "final_answer": 1908,
+          "insufficient_evidence": 7,
+          "llm_call_limit": 13
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 8310215,
+          "reported_n": 1928,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 162310,
+          "reported_n": 1928,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 3112,
+          "reported_n": 1928,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 6491,
+          "reported_n": 1928,
+          "lower_bound": false
+        }
+      },
+      "bridge": {
+        "assigned": 1550,
+        "completed": 1550,
+        "resolved": 574,
+        "resolution_rate": 0.37032258064516127,
+        "exact_match": 0.3335483870967742,
+        "mean_f1": 0.4459793281499057,
+        "refusal_rate": 0.001935483870967742,
+        "invalid_output_rate": 0.0064516129032258064,
+        "error_rate": 0.0,
+        "mean_latency_ms": 2276.414766258077,
+        "median_latency_ms": 2117.602650000208,
+        "p95_latency_ms": 3635.0611849999264,
+        "mean_total_tokens": 4444.381290322581,
+        "observed_mean_total_tokens": 4444.381290322581,
+        "total_tokens": 6888791,
+        "token_telemetry_n": 1550,
+        "complete_token_telemetry_n": 1550,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 12001.378048780487,
+        "seconds_per_resolved": 6.147113044773565,
+        "termination_reasons": {
+          "final_answer": 1537,
+          "llm_call_limit": 10,
+          "insufficient_evidence": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 6758191,
+          "reported_n": 1550,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 130600,
+          "reported_n": 1550,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 2488,
+          "reported_n": 1550,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 5202,
+          "reported_n": 1550,
+          "lower_bound": false
+        }
+      },
+      "comparison": {
+        "assigned": 378,
+        "completed": 378,
+        "resolved": 216,
+        "resolution_rate": 0.5714285714285714,
+        "exact_match": 0.5343915343915344,
+        "mean_f1": 0.6223050411020338,
+        "refusal_rate": 0.010582010582010581,
+        "invalid_output_rate": 0.007936507936507936,
+        "error_rate": 0.0,
+        "mean_latency_ms": 2226.3641402116223,
+        "median_latency_ms": 2098.3480000002146,
+        "p95_latency_ms": 3467.9393550000436,
+        "mean_total_tokens": 4189.772486772486,
+        "observed_mean_total_tokens": 4189.772486772486,
+        "total_tokens": 1583734,
+        "token_telemetry_n": 378,
+        "complete_token_telemetry_n": 378,
+        "tokens_are_lower_bound": false,
+        "tokens_per_resolved": 7332.101851851852,
+        "seconds_per_resolved": 3.89613724537034,
+        "termination_reasons": {
+          "final_answer": 371,
+          "insufficient_evidence": 4,
+          "llm_call_limit": 3
+        },
+        "budget_violations": 0,
+        "simulated_satisfaction": "EM == 1 or F1 >= 0.8; not human feedback",
+        "input_tokens": {
+          "observed_total": 1552024,
+          "reported_n": 378,
+          "lower_bound": false
+        },
+        "output_tokens": {
+          "observed_total": 31710,
+          "reported_n": 378,
+          "lower_bound": false
+        },
+        "retrieval_calls": {
+          "observed_total": 624,
+          "reported_n": 378,
+          "lower_bound": false
+        },
+        "llm_calls": {
+          "observed_total": 1289,
+          "reported_n": 378,
+          "lower_bound": false
+        }
+      }
+    }
+  },
+  "prior_results_excluded": true,
+  "prior_exposure_disclosed": 70,
+  "untouched_holdout": false,
+  "final_outcome_significance_tests_executed": false
+}

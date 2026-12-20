@@ -1,0 +1,44 @@
+{
+  "all_checks_passed": true,
+  "n": 4000,
+  "allocation": {
+    "A": 2072,
+    "B": 1928
+  },
+  "unique_users": 4000,
+  "unique_questions": 4000,
+  "primary_cache_hits": 0,
+  "completed_checksums_verified": 4000,
+  "duplicate_primary_exposures": 0,
+  "original_v1_artifacts_preserved": true,
+  "original_scientific_configuration_unchanged": true,
+  "pre_amendment_assignments_unchanged": true,
+  "prior_v1_results_excluded": true,
+  "prior_exposure_disclosed": 70,
+  "untouched_holdout": false,
+  "backend_cache_cap_MiB": 512,
+  "backend_worker_cap_attested": true,
+  "full_manifest_hash": "b080f0e63cf70fa5a78a9b531f781a7d6135e70e2abde72207281f7de875d4e1",
+  "failures_unresolved_verified": true,
+  "replay_n": 100,
+  "replay_zero_compute": true,
+  "trajectories": 1928,
+  "srm": {
+    "manifest_hash": "b080f0e63cf70fa5a78a9b531f781a7d6135e70e2abde72207281f7de875d4e1",
+    "n": 4000,
+    "allocation": {
+      "A": 2072,
+      "B": 1928
+    },
+    "unique_primary_observations": true,
+    "assignments_verified": true,
+    "no_missing_assignments": true,
+    "srm_chi_square": 5.184,
+    "srm_p_value": 0.022795786973538866,
+    "srm_alpha": 0.001,
+    "srm_anomaly": false,
+    "final_outcome_significance_tests_executed": false,
+    "all_completed": true
+  },
+  "final_outcome_significance_tests_executed": false
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "approved": true,
+  "authorization": "User explicitly approved the 512 MiB backend RAM-cache cap and revalidation before execution",
+  "ram_prompt_cache_max_MiB": 512,
+  "environment_variable": "LLAMA_ARG_CACHE_RAM",
+  "applies_to_both_variants": true,
+  "weights_prompts_generation_context_unchanged": true,
+  "prior_timing_conditions_differ_disclosed": true,
+  "attestation_file": ".serving/v2_capped/backend_cap_runtime.json"
+}

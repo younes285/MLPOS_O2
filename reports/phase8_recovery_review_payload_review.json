@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "path": "artifacts/phase8_recovery_review/aborted_run_evidence.zip",
+      "bytes": 7288797,
+      "sha256": "91dc98702978f870fac1f3f18096f7511ab612cd5a8681ea73931fc01f112f8c",
+      "sqlite_values_scanned": false
+    },
+    {
+      "path": "artifacts/phase8_recovery_review/passive_memory_and_daemon_logs.json",
+      "bytes": 6177,
+      "sha256": "ec04ef7fa335fc36322b191af9d0cdd6003f43f7c4894776337c49418c4b7d71",
+      "sqlite_values_scanned": false
+    },
+    {
+      "path": "artifacts/phase8_recovery_review/preservation.json",
+      "bytes": 860,
+      "sha256": "d0490f6b2b0fd6feb17edb2bf3619469187a44cabff569cb120bea823bd86774",
+      "sqlite_values_scanned": false
+    },
+    {
+      "path": "artifacts/phase8_recovery_review/windows_events_and_runtime_flags.json",
+      "bytes": 1844,
+      "sha256": "6cadd7e2f3b1c413bf2e74141c61be6269a2be5deda8117ccf0e41af423b9271",
+      "sqlite_values_scanned": false
+    }
+  ],
+  "file_count": 4,
+  "total_bytes": 7297678,
+  "credential_patterns_found": false,
+  "configured_local_auth_values_found": false,
+  "target": "artifacts/phase8_recovery_review.dvc",
+  "destination": "https://dagshub.com/younes285/MLPOS_O2.dvc",
+  "authorization": "Current explicit Phase8 execution request includes DVC synchronization and GitHub publication; original and amended experiments preserved"
+}

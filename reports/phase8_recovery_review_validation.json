@@ -1,0 +1,17 @@
+{
+  "review_checks_passed": true,
+  "original_payload_files_unchanged": 219,
+  "original_historical_files_unchanged": 63,
+  "old_manifest_unchanged": true,
+  "original_scientific_design_and_pipeline_unchanged": true,
+  "original_DVC_pointer_unchanged": true,
+  "archive_checksums_verified": true,
+  "primary_assignments": 70,
+  "primary_completions": 70,
+  "previously_aborted_mlflow_runs_preserved": 3,
+  "proposal_only": false,
+  "new_primary_inference_calls": 0,
+  "new_experiment_or_manifest_created": true,
+  "new_statistical_tests_performed": false,
+  "scope": "Original aborted v1 evidence remains unchanged; v2 manifest existence reported separately"
+}

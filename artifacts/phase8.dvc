@@ -1,0 +1,6 @@
+outs:
+- md5: 2959450f23c1f1d139e8b77331cadd20.dir
+  size: 41643125
+  nfiles: 219
+  hash: md5
+  path: phase8

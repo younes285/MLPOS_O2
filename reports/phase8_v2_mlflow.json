@@ -1,0 +1,28 @@
+{
+  "experiment": "O2_RAG_Final_AB_v2",
+  "experiment_id": "5",
+  "runs": [
+    {
+      "variant": "A",
+      "run_id": "f9538b1f29444bc1a9297e78bc5fb94b",
+      "metrics_verified": 107,
+      "status": "FINISHED"
+    },
+    {
+      "variant": "B",
+      "run_id": "6dd9ae20f3e64ed9bf5498f172144a64",
+      "metrics_verified": 108,
+      "status": "FINISHED"
+    },
+    {
+      "variant": "all",
+      "run_id": "35f724ec212d4c73ab1015ac35464d58",
+      "metrics_verified": 116,
+      "status": "FINISHED"
+    }
+  ],
+  "historical_runs_preserved": 14,
+  "metric_readback_verified": true,
+  "original_aborted_runs_unchanged": true,
+  "completed_sample": 4000
+}

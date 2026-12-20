@@ -21,19 +21,31 @@ def review(paths):
                 rb'AKIA[A-Z0-9]{16}', rb'hf_[A-Za-z0-9]{30,}']
     files = []
     for path in sorted(set(paths)):
-        data = path.read_bytes()
-        payload = data
+        digest = hashlib.sha256()
+        size = 0
+        overlap = max([512, *[len(value) + 512 for value in secret_values]])
+        def check(payload):
+            if any(re.search(pattern, payload) for pattern in patterns) or any(value in payload for value in secret_values):
+                raise ValueError('Credential scan failed for ' + path.name + '; values withheld')
+        with path.open('rb') as source:
+            header = source.read(16)
+            source.seek(0)
+            tail = b''
+            while chunk := source.read(512 * 1024):
+                digest.update(chunk)
+                size += len(chunk)
+                check(tail + chunk)
+                tail = (tail + chunk)[-overlap:]
         sqlite_checked = False
-        if data.startswith(b'SQLite format 3'):
+        if header.startswith(b'SQLite format 3'):
             with sqlite3.connect(path) as db:
                 if db.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
                     raise ValueError('SQLite integrity failure: ' + path.name)
-                payload += '\n'.join(db.iterdump()).encode()
+                for statement in db.iterdump():
+                    check(statement.encode())
                 sqlite_checked = True
-        if any(re.search(pattern, payload) for pattern in patterns) or any(value in payload for value in secret_values):
-            raise ValueError('Credential scan failed for ' + path.name + '; values withheld')
-        files.append(dict(path=path.relative_to(ROOT).as_posix(), bytes=len(data),
-                          sha256=hashlib.sha256(data).hexdigest(), sqlite_values_scanned=sqlite_checked))
+        files.append(dict(path=path.relative_to(ROOT).as_posix(), bytes=size,
+                          sha256=digest.hexdigest(), sqlite_values_scanned=sqlite_checked))
     return dict(files=files, file_count=len(files), total_bytes=sum(f['bytes'] for f in files),
                 credential_patterns_found=False, configured_local_auth_values_found=False)
 
@@ -55,7 +67,6 @@ if __name__ == '__main__':
     result = review(paths)
     result['destination'] = 'https://dagshub.com/younes285/MLPOS_O2.dvc' if not args.staged else 'https://github.com/younes285/MLPOS_O2'
     result['phase'] = args.phase
-    target = ROOT / f'reports/phase{args.phase}_' / 'unused'
     if not args.staged:
         (ROOT / f'reports/phase{args.phase}_payload_review.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({k: v for k, v in result.items() if k != 'files'}))
