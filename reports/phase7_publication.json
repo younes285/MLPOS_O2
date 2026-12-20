@@ -1,0 +1,23 @@
+{
+  "phase": 7,
+  "implementation_commit": "37812ff4c6942d7713b7e5bf0cf2e599e1361423",
+  "remote": "https://github.com/younes285/MLPOS_O2",
+  "branch": "main",
+  "implementation_remote_matches_local_verified": true,
+  "tests_passed": 178,
+  "test_failures": 0,
+  "test_errors": 0,
+  "test_skips": 0,
+  "real_api_both_variants_verified": true,
+  "persistent_cache_replay_zero_compute_verified": true,
+  "dvc_target": "artifacts/phase7.dvc",
+  "dvc_directory_md5": "0a23e3c00d94c3ddc42e506dbe118d2b.dir",
+  "dvc_files": 3,
+  "dvc_bytes": 517406,
+  "dvc_remote_synchronized": true,
+  "credential_scan_clean": true,
+  "current_user_scope": "Finish Phase 7 only; Phase 8 paused pending a new instruction",
+  "final_candidate_content_opened": false,
+  "final_candidate_inference_executed": false,
+  "phase8_manifest_created": false
+}

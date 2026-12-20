@@ -10,8 +10,9 @@ pilot evaluation with MLflow tracking (Phase 5) are implemented. The 4,000-quest
 candidate pool is not the final experiment sample; future power analysis will determine that size.
 The paired development comparison is separate from the later randomized A/B experiment.
 Phase 7 adds validated local API serving, sticky assignment and persistent answer caching.
-The user has authorized the unchanged Phase 6 protocol for Phases 7 and 8. Traffic
-execution follows Phase 7 publication; final outcome analysis and monitoring remain deferred.
+Phase 7 is complete and published. The latest user instruction limits work to
+Phase 7 only: Phase 8 traffic execution is paused. No final candidate questions
+have been opened or run. Final outcome analysis and monitoring remain deferred.
 
 ## Phase 7 serving
 
@@ -33,8 +34,9 @@ uv run --locked python scripts/smoke_serving.py
 The `original` result preserves inference measurements; cache-hit delivery counters
 are zero. Duplicate deliveries never become independent observations. Runtime SQLite,
 local memory and credentials stay ignored; share reviewed snapshots through DVC.
-Authorization is bound to the unchanged Phase 6 design in
-`configs/phase78_authorization.json`; the old proposal remains historical.
+The earlier authorization is recorded against the unchanged Phase 6 design in
+`configs/phase78_authorization.json`; the latest Phase 7-only instruction supersedes
+its Phase 8 scope. Do not launch Phase 8 without a new user instruction.
 
 ## Phase 6 proposed experiment design and power analysis
 

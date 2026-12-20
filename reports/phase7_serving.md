@@ -2,9 +2,11 @@
 
 The existing Classic RAG and Agentic RAG run behind one loopback FastAPI API.
 Neither pipeline, prompt, retriever, model, scoring rule nor execution budget changed.
-The current user authorized Phases 7 and 8 with the published Phase 6 design unchanged;
+The earlier user request authorized Phases 7 and 8 with the published Phase 6 design unchanged;
 `configs/phase78_authorization.json` binds this authorization to the exact design SHA.
 The historical Phase 6 proposal and its old approval flags remain unchanged.
+The latest user instruction supersedes the earlier execution scope: **finish Phase 7
+only and stop**. Phase 8 is paused; no final candidate content has been opened or run.
 
 ## API and operation
 
@@ -89,7 +91,7 @@ Machine acceptance evidence is `reports/phase7_validation.json`.
 
 ## Phase 8 checkpoint
 
-Only after this phase is published: freeze 4000 unique questions (3196 bridge, 804
+For a future Phase 8, only after a new user instruction: freeze 4000 unique questions (3196 bridge, 804
 comparison), seed42 shuffle, one synthetic user/primary request per question and exact
 50/50 sticky assignment. Run only each assigned pipeline sequentially; persist every
 completion, preserve failures and forbid incompatible resume. Replay separately after
