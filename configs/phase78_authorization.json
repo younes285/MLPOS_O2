@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": "Current user instruction: implement Phases 7 and 8 sequentially; dont wait any approve",
+  "design_file": "configs/ab_experiment.yaml",
+  "design_sha256": "6f7520f815b6df0f67211f265883416e9981b27ef1a69c9956df2c8b20307a2b",
+  "design_approved": true,
+  "guardrails_approved": true,
+  "final_sampling_authorized": true,
+  "final_inference_authorized": true,
+  "scope": [7, 8],
+  "historical_proposal_unchanged": true
+}

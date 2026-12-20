@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "path": "artifacts/phase7/smoke.json",
+      "bytes": 172500,
+      "sha256": "af37b05ea146355f3b013ab664d07389c4b15be8dbe0388b7b8d5f2933b3de4b",
+      "sqlite_values_scanned": false
+    },
+    {
+      "path": "artifacts/phase7/smoke.sqlite3",
+      "bytes": 323584,
+      "sha256": "5bb0ffbd09fb0a9e980b8f167b6b1178b7a2a3424610391604a1856cc782e40f",
+      "sqlite_values_scanned": true
+    },
+    {
+      "path": "artifacts/phase7/tests.xml",
+      "bytes": 21322,
+      "sha256": "e9d3aa83ec4834fe2be145cd5de9f406b1a2e1eee9ba564dfaea9ce534a52c8b",
+      "sqlite_values_scanned": false
+    }
+  ],
+  "file_count": 3,
+  "total_bytes": 517406,
+  "credential_patterns_found": false,
+  "configured_local_auth_values_found": false,
+  "destination": "https://dagshub.com/younes285/MLPOS_O2.dvc",
+  "phase": 7
+}

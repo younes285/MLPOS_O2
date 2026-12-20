@@ -1,0 +1,10 @@
+{
+  "remote": "dagshub",
+  "destination": "https://dagshub.com/younes285/MLPOS_O2.dvc",
+  "target": "artifacts/phase7.dvc",
+  "files": 3,
+  "bytes": 517406,
+  "uploaded_objects": 4,
+  "cloud_status": "Cache and remote dagshub are in sync.",
+  "credential_scan_clean": true
+}

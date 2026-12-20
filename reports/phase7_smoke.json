@@ -1,0 +1,57 @@
+{
+  "provenance": {
+    "schema_version": 1,
+    "experiment_id": "o2_rag_ab_v1",
+    "salt": "o2_rag_ab_v1_seed42",
+    "design_sha256": "6f7520f815b6df0f67211f265883416e9981b27ef1a69c9956df2c8b20307a2b",
+    "pipeline_fingerprint": "457b5abd1355542e5f61f8fb7039d6b6ea2c561bd2906f4b479f519e213248b9",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "dataset_fingerprint": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+    "serving_sources": {
+      "src/rag_data/serving.py": "bac26b095960f08ae1edd774a0366cbbec8b4d00f7460395ecde335e14080998",
+      "scripts/serve.py": "50dd86ce66afbdb6515f534f5c586ffa58862e5c1505b3db1090d6240f34d6c6",
+      "configs/serving.json": "e0b8d8ffe64213cc048594c2e5dbd12abc2938a368056276cc3157d0651ba31e",
+      "configs/phase78_authorization.json": "d1c802b1a259eb028035993dc08fea4bd2de10d6c883ef45352ea071b5c060d1"
+    },
+    "assignment_version": "sha256_u64_v1",
+    "cache_schema_version": 1
+  },
+  "resources": {
+    "utc": "2026-12-20T11:45:57.675501+00:00",
+    "ram_total_bytes": 16558178304,
+    "ram_available_bytes": 2080702464,
+    "cpu_percent": 51.4,
+    "pid": 29104
+  },
+  "inputs": {
+    "dataset_sha256": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+    "checked_sha256": {
+      "pilot.json": "dd7d3117dfe5283d682e66cab09df92f07de9030e9b050111ba716de81fafc5a",
+      "development.json": "695a7d852b2566dabd5d7cee276be347684ec8dc717b7bff544af915ddb80b9b",
+      "corpus.json": "f19026ff240181334d7bc35398a9a163b2b943e3840608c5570f3617d4ee4b17",
+      "raw_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+      "chunks.json": "632a58e34333d5331d0dc30b11cdaf2482fb2831eafedc9608c90c85734f23ed",
+      "embeddings.npy": "4b4f0538ead92a60ebb4d77f334d9b037e6b6d1a7123f684ebd200f352cf8088",
+      "manifest.json": "46dc07f5d3952b34cc64d9cad6e9a4972529266820b59321f4e23e565b0fa7f8"
+    },
+    "candidate_sha256_from_approved_manifest": "5fa6b876d1e638fbd3297d166213edbbf181d401a2bf60542dddf8fe3f4fd935",
+    "candidate_content_opened": false
+  },
+  "handwritten_only": true,
+  "candidate_content_opened": false,
+  "both_variants_answered": true,
+  "replay_zero_compute": true,
+  "persistent_restart_verified": true,
+  "original_latency_ms": {
+    "A": [
+      8513.01219999732,
+      636.6934000034234,
+      593.7909000058426
+    ],
+    "B": [
+      1802.0518999983324,
+      2733.279300002323,
+      1113.6155999993207
+    ]
+  }
+}

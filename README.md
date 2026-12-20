@@ -9,7 +9,32 @@ infrastructure/evaluation, Classic RAG (Phase 3), Agentic RAG (Phase 4), and off
 pilot evaluation with MLflow tracking (Phase 5) are implemented. The 4,000-question
 candidate pool is not the final experiment sample; future power analysis will determine that size.
 The paired development comparison is separate from the later randomized A/B experiment.
-Serving, traffic simulation, statistical experiment analysis and monitoring are deferred.
+Phase 7 adds validated local API serving, sticky assignment and persistent answer caching.
+The user has authorized the unchanged Phase 6 protocol for Phases 7 and 8. Traffic
+execution follows Phase 7 publication; final outcome analysis and monitoring remain deferred.
+
+## Phase 7 serving
+
+See [the serving report](reports/phase7_serving.md) for API examples, SQLite schema,
+deadline/restart semantics, cache provenance and actual validation evidence.
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+uv run --locked python scripts/serve.py
+# Another shell: GET /health, /ready, /experiment, /docs on http://127.0.0.1:8000
+$env:O2_INTEGRATION = '1'
+uv run --locked pytest -q --junitxml=artifacts/phase7_tests.xml
+uv run --locked python scripts/smoke_serving.py
+```
+
+`POST /questions` accepts only request_id, user_id, question_id and question.
+The `original` result preserves inference measurements; cache-hit delivery counters
+are zero. Duplicate deliveries never become independent observations. Runtime SQLite,
+local memory and credentials stay ignored; share reviewed snapshots through DVC.
+Authorization is bound to the unchanged Phase 6 design in
+`configs/phase78_authorization.json`; the old proposal remains historical.
 
 ## Phase 6 proposed experiment design and power analysis
 
