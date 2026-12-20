@@ -1,0 +1,87 @@
+schema_version: 1
+experiment_id: o2_rag_ab_v1
+status: proposed_requires_user_approval
+frozen_pipelines:
+  source: reports/phase5_frozen_configurations.json
+  approved_publication_commit: c20494c414dc94479a23538efd4cc76d940f55c6
+  pipeline_version: 457b5abd1355542e5f61f8fb7039d6b6ea2c561bd2906f4b479f519e213248b9
+  model_digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+  dataset_fingerprint: 5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843
+variants: {A: Classic_RAG, B: Agentic_RAG}
+allocation: {A: 0.5, B: 0.5}
+randomization_unit: user_id
+analysis_unit: one_unique_question_per_unique_user
+assignment:
+  strategy: deterministic_hash_sticky
+  algorithm: SHA-256
+  specification: 'UTF-8 experiment_id|assignment_salt|user_id; first 8 digest bytes as unsigned big-endian integer; A if value < 2^63, otherwise B'
+  assignment_salt: o2_rag_ab_v1_seed42
+  implementation_phase: 7
+  rebalance_or_resalt_after_exposure: false
+primary:
+  metric: resolution_rate
+  resolution_rule: 'EM == 1 or F1 >= 0.8'
+  denominator: all_eligible_assigned_questions
+  failures_unresolved: true
+  hypothesis_null: p_B_equals_p_A
+  hypothesis_alternative: p_B_not_equal_p_A
+  alternative: two-sided
+  alpha: 0.05
+  confidence_level: 0.95
+  target_power: 0.8
+  practical_improvement: 0.05
+  practical_rationale: 'Proposed minimum five additional resolutions per 100 questions to justify substantial agent resource overhead; stakeholder approval required, not estimated from the pilot gain.'
+sample:
+  capacity: 4000
+  total: 4000
+  seed: 42
+  source: candidate_pool
+  replacement: false
+  repeat_users: false
+  repeat_questions: false
+  population_types: {bridge: 3196, comparison: 804}
+  protocol: 'Use full candidate census; seeded shuffle without replacement; assign one future unique simulated user per question independently of labels/answers/outcomes; preserve order and manifest.'
+  executed_in_phase6: false
+guardrails:
+  latency_p95: {unit: milliseconds, absolute_max: 5000, ratio_max: 2.0}
+  mean_total_tokens: {unit: tokens_per_assigned_question, absolute_max: 3000, ratio_max: 2.0}
+  operational_errors: {absolute_max: 0.01, difference_B_minus_A_max: 0.01}
+  missing_telemetry: inconclusive_blocks_shipping
+  confidence_family: 0.95
+  simultaneous_conditions: 18
+  multiplicity: Bonferroni_across_six_conditions_in_overall_and_two_subgroups
+  bootstrap_replicates: 20000
+  bootstrap_seed: 42
+  rationale: 'Proposed interactive p95 <=5s, at most twice control latency/tokens, and <=3000 tokens average; these deliberately do not guarantee pilot B passes.'
+stopping:
+  mode: fixed_horizon
+  early_success_stopping: false
+  allocation_changes: false
+  replace_failed_requests: false
+  config_changes_after_exposure: false
+  srm_alpha: 0.001
+  srm_test_time: final_assignment_audit_only
+  abort_conditions:
+    - any_assignment_or_pipeline_fingerprint_mismatch
+    - duplicate_primary_user_or_question_or_exposure
+    - service_outage_longer_than_300_seconds
+    - operational_error_rate_above_0.05_after_at_least_100_completed_requests
+    - available_RAM_below_512_MiB_for_60_seconds_or_disk_free_below_2_GiB
+    - unrecoverable_exposure_or_result_log_loss
+cache_protocol:
+  implementation_phase: 7
+  key_fields: [variant, question_id, pipeline_fingerprint, model_digest, dataset_fingerprint]
+  immutable_original_measurements: true
+  replay_latency_separate: true
+  replay_compute_separate: true
+  replay_is_independent_observation: false
+cost_proxies:
+  tokens_per_resolution_ratio_max: 2.0
+  time_per_resolution_ratio_max: 2.0
+  zero_resolutions: undefined_not_zero
+  monetary_prices: none
+approval:
+  design_approved: false
+  guardrails_approved: false
+  final_sampling_authorized: false
+  final_inference_authorized: false

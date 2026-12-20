@@ -11,6 +11,67 @@ candidate pool is not the final experiment sample; future power analysis will de
 The paired development comparison is separate from the later randomized A/B experiment.
 Serving, traffic simulation, statistical experiment analysis and monitoring are deferred.
 
+## Phase 6 proposed experiment design and power analysis
+
+The proposed design is `o2_rag_ab_v1`: one unique question per unique simulated
+user, 50/50 sticky user assignment, fixed horizon of **4,000 total requests**.
+It is a future independent-arm experiment, not another paired pilot run.
+The resolution rule and both RAG pipelines remain frozen.
+
+The pilot baseline is 38%, with an observed B gain of 2.6667 percentage points.
+That uncertain gain would need 10,534 total units for 80% power; the available
+4,000 provide about 40.8% power. At 4,000, the 80%-power MDE is about 4.34 points.
+The proposed practical target is +5 points, with about 89.7% planned power.
+All assumptions, sensitivity results and capacity limitations are in the
+[Phase 6 design](reports/phase6_experiment_design.md) and
+[power calculations](reports/phase6_power_analysis.json).
+
+```powershell
+uv sync --locked
+uv run --locked python scripts/power_analysis.py
+uv run --locked python scripts/power_sensitivity.py
+uv run --locked python scripts/power_analysis.py --check
+$env:O2_INTEGRATION = '1'
+uv run --locked pytest -q --junitxml=artifacts/phase6_tests.xml
+uv run --locked python scripts/verify_experiment_design.py
+uv run --locked python scripts/report_experiment_design.py
+uv run --locked python scripts/track_experiment_design.py
+# Include the assigned MLflow run identifier in the rendered report, then snapshot.
+uv run --locked python scripts/report_experiment_design.py
+uv run --locked python scripts/track_experiment_design.py --snapshot
+```
+
+Statsmodels 0.14.6 is pinned. The main pooled-null/unpooled-alternative normal
+power calculation is checked against a documented formula and an arcsine sensitivity
+method. The machine-readable [analysis plan](reports/phase6_statistical_analysis_plan.json)
+and [proposed configuration](configs/ab_experiment.yaml) define primary/secondary tests,
+confidence intervals, SRM checks, type interaction/multiplicity, guardrails, stopping,
+cost proxies and a future cache protocol. They do not implement those future services.
+
+**Approval is still required.** Proposed B limits are p95 latency ≤5 seconds,
+mean tokens ≤3,000, both B/A resource ratios ≤2, and operational error rate ≤1%
+with B−A ≤1 percentage point. Pass/fail/inconclusive rules include simultaneous
+intervals and missing telemetry. The pilot's B resource point estimates exceed
+the proposed limits; they were not selected to guarantee a pass.
+
+`O2_RAG_Experiment_Design` stores design-only MLflow results, separate from pilot
+and historical experiments. Its run record is in `reports/phase6_mlflow.json`.
+Prior pipeline and dataset fingerprints are preserved; only the design dependency
+lock changes. Phase 5's historical freeze/lock record is not rewritten. Design
+verification handles this distinction; use the Phase 5 Git revision/lock when
+reproducing the original pilot environment.
+
+The local design MLflow snapshot and test/preservation evidence are DVC-tracked:
+
+```powershell
+uv run --locked dvc pull artifacts/phase6.dvc --remote dagshub
+uv run --locked dvc status artifacts/phase6.dvc --cloud --remote dagshub
+```
+
+No final candidate sampling/inference, A/B router, answer cache, traffic simulator,
+final significance tests or deployment decision is executed in Phase 6. All design
+and guardrail approval flags remain false until the user approves them before Phase 7.
+
 ## Phase 5 offline pilot evaluation and MLflow
 
 The approved Phase 4 pipelines are frozen and compared on the existing 150 pilot

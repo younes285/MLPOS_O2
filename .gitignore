@@ -19,3 +19,4 @@ __pycache__/
 /.model-cache/
 /.docker-local/
 /.mlflow/
+/.matplotlib/

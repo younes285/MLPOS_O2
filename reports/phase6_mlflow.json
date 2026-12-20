@@ -1,0 +1,22 @@
+{
+  "experiment_name": "O2_RAG_Experiment_Design",
+  "experiment_id": "3",
+  "run_id": "b674b89883f74b6f9efb92fb823885b7",
+  "design_identity": "5dd871549ba2ea63007b6438fe51758760146a00d147f026482f9dee57e0b8be",
+  "source_hashes": {
+    "configs/ab_experiment.yaml": "6f7520f815b6df0f67211f265883416e9981b27ef1a69c9956df2c8b20307a2b",
+    "reports/phase6_power_analysis.json": "6e221817f44e7c755dceb7a1d17f0d94009f8d705ae77af29a9a87d2a41fd749",
+    "reports/phase6_power_sensitivity.json": "8e6dd126fa1bf6c4ca41dfc731c3dd64e2fbcb2a159026dc53e3afc399b20b65",
+    "reports/phase6_statistical_analysis_plan.json": "3efb3e86d6661baa2e6e1653b4d76cf48e7ad6d400868113672b3c2f955e6a44",
+    "src/rag_data/experiment_design.py": "88f60ef2c7645c8105dc8315fe65ce515b9457ae6b347d09634d8270531d9b02",
+    "scripts/power_analysis.py": "e56f77d4005e1040ef2125027e22fcbc6822fb7d992d422ba32f1750366547ab",
+    "scripts/power_sensitivity.py": "10f416084fef4d1b6f7523ecd54de531dad6521e7f32bf0e18e3c74d8209fc03",
+    "scripts/track_experiment_design.py": "afd18214abd478c4833010dbe45cb70bcd29bdd0e7e4432cd96990116c751b99",
+    "pyproject.toml": "c4e715ac6009b0b35592ef76a6b47b4645d6cbf713a774fd3439de019ff1fe16",
+    "uv.lock": "6136dbfe04d3f16d221db0f904dd2c4e33b63ebc1f2e27a7d9f8b5ab0672f95c"
+  },
+  "status": "proposed_requires_user_approval",
+  "ui_path": "/#/experiments/3/runs/b674b89883f74b6f9efb92fb823885b7",
+  "final_experiment_executed": false,
+  "metrics_readback_verified": 20
+}

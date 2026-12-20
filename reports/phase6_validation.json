@@ -1,0 +1,44 @@
+{
+  "pipeline_version": "457b5abd1355542e5f61f8fb7039d6b6ea2c561bd2906f4b479f519e213248b9",
+  "pilot_run_key": "0f0809f55acc0a091f5f05fc91dee9e66135fd9a7c94de12f5ce959987b2221c",
+  "phase5_saved_metrics_recomputed": true,
+  "pilot_responses_verified": 300,
+  "MLflow_pilot_runs_verified": 2,
+  "unchanged_history_files": 104,
+  "inference_dependencies": {
+    "torch": "2.6.0",
+    "transformers": "4.49.0",
+    "sentence-transformers": "3.4.1",
+    "qdrant-client": "1.13.3",
+    "numpy": "2.2.6",
+    "rank-bm25": "0.2.2"
+  },
+  "input_fingerprints": {
+    "dataset_sha256": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+    "checked_sha256": {
+      "pilot.json": "dd7d3117dfe5283d682e66cab09df92f07de9030e9b050111ba716de81fafc5a",
+      "development.json": "695a7d852b2566dabd5d7cee276be347684ec8dc717b7bff544af915ddb80b9b",
+      "corpus.json": "f19026ff240181334d7bc35398a9a163b2b943e3840608c5570f3617d4ee4b17",
+      "raw_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+      "chunks.json": "632a58e34333d5331d0dc30b11cdaf2482fb2831eafedc9608c90c85734f23ed",
+      "embeddings.npy": "4b4f0538ead92a60ebb4d77f334d9b037e6b6d1a7123f684ebd200f352cf8088",
+      "manifest.json": "46dc07f5d3952b34cc64d9cad6e9a4972529266820b59321f4e23e565b0fa7f8"
+    },
+    "candidate_sha256_from_approved_manifest": "5fa6b876d1e638fbd3297d166213edbbf181d401a2bf60542dddf8fe3f4fd935",
+    "candidate_content_opened": false
+  },
+  "historical_lock_preserved_in_freeze_and_git": true,
+  "new_design_lock_sha256": "6136dbfe04d3f16d221db0f904dd2c4e33b63ebc1f2e27a7d9f8b5ab0672f95c",
+  "no_final_question_content_loaded": true,
+  "power_exactly_reproduced": true,
+  "sensitivity_exactly_reproduced": true,
+  "analysis_plan_consistent": true,
+  "design_approved": false,
+  "guardrails_approved": false,
+  "tests": {
+    "tests": 162,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

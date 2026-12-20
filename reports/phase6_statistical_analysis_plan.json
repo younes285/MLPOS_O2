@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "experiment_id": "o2_rag_ab_v1",
+  "status": "proposed_requires_user_approval",
+  "execution": "specification_only_no_final_data_or_tests",
+  "config": "configs/ab_experiment.yaml",
+  "planning_results": "reports/phase6_power_analysis.json",
+  "estimand": "Intention-to-treat difference p_B - p_A in resolution probability among all eligible assigned unique question/user units in the fixed candidate population.",
+  "units": {
+    "randomization": "user_id",
+    "analysis": "one unique question per unique simulated user",
+    "total": 4000,
+    "allocation": {"A": 0.5, "B": 0.5},
+    "primary_denominator": "All eligible assigned questions, not only completed or successfully answered requests.",
+    "failure_resolution": 0,
+    "exclusions": "Only pre-assignment eligibility rules defined in the frozen manifest; never exclude based on outcomes, question difficulty, latency, token use or answer correctness.",
+    "independence_assumption": "Unique users/questions avoid repeated-measure pseudo-replication. Shared topics/documents can still limit independence and external validity; this planning model assumes independent Bernoulli outcomes."
+  },
+  "sampling_protocol_not_executed": [
+    "After explicit approval, verify the existing candidate pool fingerprint and count 4000; do not modify splits.",
+    "Use all 4000 candidates, without replacement, preserving the exact 3196 bridge/804 comparison population. For any approved smaller sample, use proportional stratified sampling with Hamilton rounding and seed42.",
+    "Start from stable question-ID order, use seed42 to permute independently of outcomes, then generate exactly one simulated user identifier per shuffled row. No identifiers or assignment manifest are generated in Phase6.",
+    "Use deterministic SHA-256 sticky assignment from experiment ID, fixed public assignment salt and user ID. Never use question type, answer, expected correctness, supporting facts or difficulty in assignment.",
+    "Record and hash the sampling/assignment manifest before inference. Do not retry salts to force equal groups or select favorable type balance.",
+    "Collect one original uncached response in only the assigned variant per primary unit. Final experiment requires 4000 total requests, not 8000 paired requests."
+  ],
+  "primary": {
+    "resolution_rule": "resolved = EM == 1 or F1 >= 0.8",
+    "H0": "p_B = p_A",
+    "H1": "p_B != p_A",
+    "test": "two-sided two-proportion z-test with pooled null variance",
+    "future_API": "statsmodels.stats.proportion.proportions_ztest(count=[resolved_B,resolved_A], nobs=[n_B,n_A], alternative='two-sided')",
+    "alpha": 0.05,
+    "confidence_level": 0.95,
+    "difference_CI": "Newcombe difference of independent Wilson intervals; confint_proportions_2indep(count1=xB,nobs1=nB,count2=xA,nobs2=nA,compare='diff',method='newcomb',alpha=.05)",
+    "report": ["n_A", "n_B", "resolved_A", "resolved_B", "resolution_rates", "B_minus_A_percentage_points", "relative_improvement", "two_sided_p_value", "95_percent_difference_CI", "Cohen_h"],
+    "practical_improvement_pp": 5,
+    "relative_improvement_zero_control": "Undefined if p_A=0; report absolute difference, do not invent a finite ratio.",
+    "degenerate_pooled_variance": "If both arms are identically all failures or all successes, report difference0, p=1 by equality convention and no superiority; still report score-based CI. Sparse expected success/failure cells (<5) make normal-approximation confirmation inconclusive rather than silently switching tests."
+  },
+  "continuous_secondary": {
+    "metrics": ["mean_end_to_end_latency_ms", "mean_total_tokens_per_assigned_question"],
+    "test": "Independent-arm Welch t-test with unequal variances, two-sided; Welch-Satterthwaite degrees of freedom and t-based CI for B-A mean difference.",
+    "multiplicity": "Holm correction across these two secondary mean tests, family alpha=.05. Treat as descriptive/exploratory resource diagnostics, not additional confirmatory efficacy claims.",
+    "missing_data": "Do not drop failed requests or substitute missing tokens with zero. If resource telemetry is incomplete, report known lower bounds/completeness and mark the affected resource inference inconclusive. Complete-case calculations, if shown, are labeled diagnostic and cannot establish a guardrail pass.",
+    "latency": "Include actual returned-request latency for refusals/errors/timeouts. Missing terminal timestamps are censored/unknown, not successful fast responses.",
+    "p95_is_separate": "Welch tests means, not p95; a nonsignificant mean test does not establish acceptable tail latency."
+  },
+  "guardrail_evaluation": {
+    "threshold_source": "configs/ab_experiment.yaml",
+    "criteria_per_population": ["B p95 latency <=5000ms", "B/A p95 latency <=2", "B mean tokens <=3000", "B/A mean tokens <=2", "B operational error rate <=.01", "B-A operational error rate <=.01"],
+    "populations": ["overall", "bridge", "comparison"],
+    "family_confidence": 0.95,
+    "simultaneous_conditions": 18,
+    "interval_alpha_per_condition": "0.05/18; two-sided marginal confidence=1-0.05/18; bootstrap tail quantiles=0.05/(2*18) and 1-0.05/(2*18)",
+    "resource_intervals": "Nonparametric independent-unit bootstrap within each arm (and within arm/type for subgroup quantities), 20000 replicates, seed42, bounded-memory batches. Compute p95 with the same NumPy linear percentile convention as the pilot; directly bootstrap B and B/A quantities. Nominal coverage is approximate for bootstrap intervals, especially tails/small subgroups.",
+    "error_intervals": "Clopper-Pearson interval for B error proportion and Newcombe interval for B-A error difference, using the same per-condition alpha. Count retrieval/LLM errors, timeouts and context failures as operational errors; track invalid outputs/refusals separately, all unresolved.",
+    "PASS": "All relevant upper confidence bounds <= approved limits, complete telemetry and valid experiment integrity. Global ship additionally requires cost-efficiency criteria.",
+    "FAIL": "Any relevant lower confidence bound > its approved limit. Report which bound fails; other missing metrics do not erase a known failure.",
+    "INCONCLUSIVE": "Intervals cross thresholds, telemetry needed for a bound is missing, denominator for a ratio is zero, experiment is invalid/aborted, or the design/limits were never approved. Inconclusive cannot authorize shipping.",
+    "pilot_use": "Pilot point estimates motivate proposals only; no formal final guardrail test is executed on pilot or candidate data in Phase6. Known partial B token telemetry prevents treating the pilot observed total as a complete cost estimate."
+  },
+  "integrity": {
+    "SRM": "Final assignment chi-square goodness-of-fit test against expected50/50, df1, alpha=.001. No allocation observed or test executed in Phase6.",
+    "exposure_audit": ["One unique primary user and question", "Exactly one eligible exposure per assigned user/question", "Assignment manifest equals exposure log", "No missing or duplicate exposure events", "Every assigned question has a terminal result or explicit unresolved operational-loss record", "Sticky assignment matches frozen hash specification", "Dataset/model/pipeline/prompt fingerprints unchanged", "No candidate overlap with development/pilot IDs"],
+    "SRM_failure": "Investigate instrumentation/assignment and mark invalid; never rehash, reroute or delete observations to force50/50. Use actual group counts for estimates/power; honest sampling variation alone is not a failure.",
+    "required_future_exposure_fields": ["experiment_id", "user_id", "question_id", "variant", "assignment_version", "pipeline_fingerprint", "model_digest", "dataset_fingerprint", "exposure_timestamp", "request_id", "primary_eligible", "original_or_replay"]
+  },
+  "question_type_analysis": {
+    "prespecified_types": ["bridge", "comparison"],
+    "report": ["subgroup sizes", "resolution rates", "B-A risk differences", "95_percent descriptive CIs", "Holm-adjusted p-values", "latency/token consumption", "subgroup guardrail intervals"],
+    "interaction": "Two-sided Wald contrast I=(pB_comparison-pA_comparison)-(pB_bridge-pA_bridge), variance=sum of p_hat*(1-p_hat)/n across four independent cells. This tests heterogeneity on the risk-difference scale, matching the primary effect. Mark inconclusive if sparse cells invalidate the approximation.",
+    "confirmatory_gatekeeping": "Primary overall test is the sole first-stage confirmatory efficacy test at .05. Only if it rejects with positive effect, evaluate the family of two subgroup resolution tests plus the interaction using Holm at family .05. Otherwise all subgroup/interaction findings are exploratory and require a new confirmatory study before selective deployment.",
+    "simultaneous_subgroup_CIs": "For the three subgroup/interaction contrasts, also report conservative Bonferroni98.3333% CIs for confirmatory decisions; label ordinary95% CIs descriptive.",
+    "warning": "A significant result in one subgroup and nonsignificant result in another is not itself evidence of different effects. Comparison subgroup ~402 per arm may be underpowered for small effects."
+  },
+  "cost_efficiency": {
+    "formula": "cost_per_resolution = total_original_inference_cost / resolved_questions",
+    "proxies": ["total tokens / resolved", "total execution seconds / resolved"],
+    "incremental_tokens": "(tokens_B-tokens_A)/(resolved_B-resolved_A) only if the resolution difference is positive; otherwise undefined, not zero.",
+    "zero_resolved": "Undefined with an explicit zero-resolutions flag; do not report a favorable zero or invent a ratio.",
+    "missing_telemetry": "Observed totals and derived token proxies are lower bounds if token counts are partial; no cost pass from incomplete measurements.",
+    "proposed_relative_limits": {"B_to_A_tokens_per_resolution": 2, "B_to_A_seconds_per_resolution": 2},
+    "monetary_cost": "No API prices or energy charges invented; these are computational proxies only."
+  },
+  "cache_protocol_not_implemented": {
+    "key_fields": ["variant", "question_id", "pipeline_configuration_fingerprint", "model_digest", "dataset_fingerprint"],
+    "schema_versioned_key": true,
+    "original_entry": ["answer", "citations", "status", "original_uncached_latency", "retrieval_latency", "generation_latency", "actual input/output/total tokens", "token_source/completeness", "retrieval/LLM calls", "original request_id/timestamp", "configuration provenance"],
+    "replay_entry": ["original_record_reference", "replay_latency", "actual replay compute", "cache_hit", "primary_eligible=false"],
+    "measurement_policy": "Preserve immutable original inference measurements. Replay has no new model tokens if no model is called, but lookup computation is measured separately. Do not overwrite original tokens/latency with replay values or count original cost repeatedly.",
+    "failure_policy": "Retain original failed request/tombstone to prevent silent replacement. Replays or retries, if demonstrated separately later, cannot replace the primary outcome.",
+    "independence": "Cached repeated users/questions are a separate demonstration, never additional independent observations or a way to exceed4000 primary units."
+  },
+  "stopping": {
+    "horizon": 4000,
+    "efficacy_peeking_or_early_success": false,
+    "unmodified_allocation_and_configuration": true,
+    "operational_abort": "Use YAML conditions. The error trigger applies to pooled traffic and to either arm after at least100 completions in that monitored population. Inspect health/error counts only, not favorable resolution p-values.",
+    "checkpointing": "Durably persist assignment/exposure/result provenance. On a brief recoverable pause, resume only not-yet-exposed units under the same freeze; retain completed failures and successes. Mark a lost in-flight response unresolved with unknown cost, not silently retry it. Log every pause.",
+    "aborted_experiment": "Report cause, elapsed time and observed counts as incomplete/invalid for final confirmatory inference. Do not present an abort as a completed statistically valid experiment. A changed configuration requires a separately approved experiment version."
+  },
+  "decision_rules_not_applied": {
+    "Ship_B": "Valid completed approved experiment; overall two-sided p<.05; positive Newcombe95% CI lower bound; observed improvement >=5pp; all global guardrails PASS with complete telemetry; defined cost proxies satisfy proposed B/A<=2 limits. Statistical significance alone is insufficient.",
+    "Selective_deployment": "Consider a type only after primary positive rejection, Holm-corrected subgroup AND interaction evidence with simultaneous positive subgroup CI and >=5pp gain, and relevant subgroup guardrails/cost PASS. Requires a separately validated real-world type identifier; ground-truth HotpotQA type may not route serving traffic. If the primary gate fails, selective findings authorize only a proposed follow-up confirmatory study, not shipping.",
+    "Keep_A": "No established meaningful B improvement, violated guardrails or unacceptable cost. Inconclusive/invalid results retain A operationally pending more evidence; failure to establish superiority is not equivalence or proof A is better.",
+    "current_decision": "none; Phase6 is design only"
+  },
+  "approval_gate": "User must approve and freeze experiment design and guardrails before Phase7 or any final sampling/inference."
+}

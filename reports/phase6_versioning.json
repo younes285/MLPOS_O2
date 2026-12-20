@@ -1,0 +1,23 @@
+{
+  "verified_on": "2026-12-20",
+  "remote": "dagshub",
+  "destination": "https://dagshub.com/younes285/MLPOS_O2.dvc",
+  "target": "artifacts/phase6.dvc",
+  "directory_md5": "b2f57d800635bf913c239df6bbfc8668.dir",
+  "artifact_files": 51,
+  "artifact_bytes": 17527462,
+  "uploaded_objects": 12,
+  "explicit_phase6_cloud_status": "Cache and remote 'dagshub' are in sync.",
+  "baseline_cloud_status": "Cache and remote 'dagshub' are in sync.",
+  "explicit_prior_targets_cloud_status": "Cache and remote 'dagshub' are in sync.",
+  "prior_targets": ["artifacts/retrieval.dvc", "artifacts/phase4.dvc", "artifacts/phase5.dvc"],
+  "payload_review": "reports/phase6_payload_review.json",
+  "validation_evidence": "reports/phase6_validation.json",
+  "tracking_snapshot": "reports/phase6_tracking_snapshot.json",
+  "upload_explicitly_authorized_by_user": true,
+  "credentials_or_secrets_detected": false,
+  "pipelines_or_dataset_modified": false,
+  "final_candidate_inference_executed": false,
+  "phase7_started": false,
+  "design_and_guardrail_approval": "still_required_before_Phase7"
+}

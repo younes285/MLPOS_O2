@@ -1,0 +1,12 @@
+{
+  "reviewed_files": 51,
+  "reviewed_bytes": 17527462,
+  "directory_md5": "b2f57d800635bf913c239df6bbfc8668.dir",
+  "credential_patterns_found": false,
+  "configured_local_auth_values_found": false,
+  "sqlite_values_scanned": true,
+  "snapshot_hashes_verified": 48,
+  "snapshot_sqlite_integrity": "ok",
+  "approved_destination": "https://dagshub.com/younes285/MLPOS_O2.dvc",
+  "authorization": "User explicitly approved this 51-file Phase6 snapshot and destination; storage/publication only, no Phase7."
+}
