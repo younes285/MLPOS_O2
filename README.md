@@ -4,10 +4,35 @@ Official GitHub repository: [younes285/MLPOS_O2](https://github.com/younes285/ML
 The local project directory and Python package retain the name `rag-ab-testing-mlops`.
 
 University project O2 will compare Classic RAG and Agentic RAG using HotpotQA.
-Phase 1 data preparation, Phase 1.1 remote verification and Phase 2 retrieval
-infrastructure/evaluation are implemented. The 4,000-question
+Phase 1 data preparation, Phase 1.1 remote verification, Phase 2 retrieval
+infrastructure/evaluation and the Phase 3 Classic RAG baseline are implemented. The 4,000-question
 candidate pool is not the final experiment sample; future power analysis will determine that size.
-No answer generation, agent workflows, A/B experiments, serving or monitoring are implemented.
+No agent workflows, A/B experiments, serving or monitoring are implemented.
+
+## Phase 3 Classic RAG (Variant A)
+
+Requires the restored Phase 2 artifacts, a running and indexed Qdrant, and
+[Ollama](https://ollama.com). One question triggers one retrieval and one LLM call.
+
+```powershell
+docker compose up -d --wait --wait-timeout 180
+ollama pull qwen2.5:3b-instruct-q4_K_M
+uv run --locked python scripts/classic_rag.py smoke
+uv run --locked python scripts/classic_rag.py ask --question "Who directed the film Jaws?"
+uv run --locked python scripts/classic_rag.py evaluate
+$env:O2_INTEGRATION = '1'
+uv run --locked pytest -q -p no:cacheprovider --basetemp=.dvc/tmp/pytest-phase3 --junitxml=artifacts/phase3_tests.xml
+uv run --locked python scripts/report_classic.py
+```
+
+Add `--mode dense` to use the retained dense retriever. `configs/classic_rag.json` pins the
+model, tokenizer, context window and token budget; a different installed model digest is
+rejected. Evaluation opens only the 50 development questions and passes only question text
+to the pipeline. Predictions and metrics are saved as JSON under `reports/`.
+
+Measured on the 50 development questions: Exact Match 0.34, F1 0.48, resolution rate 0.38,
+mean latency 1,171 ms (p95 1,916 ms) and 1,422 tokens per question. See
+[the Phase 3 report](reports/phase3_classic_rag.md) for slices, error analysis and limitations.
 
 ## Phase 2 retrieval
 

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "variant": "A_classic_rag",
+  "prompt_file": "configs/prompts/classic_rag_v1.json",
+  "llm": {
+    "runtime": "ollama",
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "expected_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "tokenizer": "Qwen/Qwen2.5-3B-Instruct",
+    "tokenizer_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "context_window": 8192,
+    "max_output_tokens": 256,
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 120,
+    "keep_alive": "30m"
+  },
+  "context": {
+    "evidence_token_budget": 4096,
+    "template_overhead_tokens": 64,
+    "oversize_policy": "rank_order_skip_whole_documents_v1"
+  }
+}
