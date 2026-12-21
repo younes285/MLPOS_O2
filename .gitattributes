@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.parquet -text
+# Frozen evidence hashed these working-copy bytes with CRLF; reproduce them on every OS.
+configs/selected_retriever.json text eol=crlf
+reports/phase6_power_analysis.json text eol=crlf
+reports/phase6_power_sensitivity.json text eol=crlf

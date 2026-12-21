@@ -1,0 +1,13 @@
+# Default gitleaks rules plus a narrow allowlist for deterministic provenance identifiers.
+# run_key values are SHA-256 digests and tokenizer_revision is a Hugging Face commit SHA:
+# both are public hex identifiers that the generic-api-key entropy rule misreports.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Hex provenance identifiers in run_key and tokenizer_revision fields"
+regexTarget = "match"
+regexes = [
+  '''run_key"\s*:\s*"[0-9a-f]{64}"''',
+  '''tokenizer_revision"\s*:\s*"[0-9a-f]{40}"''',
+]

@@ -1,0 +1,110 @@
+# Lightweight CI: no dataset restore, no model downloads, no LLM inference, no deployment.
+# Resource-intensive real integration tests (Ollama + populated Qdrant) stay local: O2_INTEGRATION=1.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.12.10"
+  RUFF_VERSION: "0.8.6"
+  GITLEAKS_IMAGE: zricethezav/gitleaks:v8.21.2
+
+jobs:
+  lint:
+    name: Lockfile and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Lockfile matches pyproject.toml
+        run: uv lock --check
+      - name: Ruff (correctness rules, see ruff.toml)
+        run: uvx ruff@${{ env.RUFF_VERSION }} check src scripts tests
+
+  tests:
+    name: Unit and mocked integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Pytest (data-dependent tests deselected; real integration tests report as skipped)
+        env:
+          MPLCONFIGDIR: ${{ runner.temp }}/matplotlib
+        run: >
+          uv run --locked pytest -m "not requires_data" -rs
+          --junitxml=${{ runner.temp }}/ci-tests.xml
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-tests
+          path: ${{ runner.temp }}/ci-tests.xml
+
+  containers:
+    name: Compose validation and container smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      O2_GRAFANA_ADMIN_PASSWORD: ci-placeholder-not-a-secret
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose files
+        run: docker compose -f compose.yaml -f compose.monitoring.yaml config -q
+      - name: Compose must refuse a missing Grafana admin password
+        run: |
+          if O2_GRAFANA_ADMIN_PASSWORD= docker compose -f compose.yaml -f compose.monitoring.yaml config -q 2>/dev/null; then
+            echo "Grafana password requirement is not enforced"; exit 1
+          fi
+      - name: Validate Prometheus configuration
+        run: |
+          image=$(docker compose -f compose.yaml -f compose.monitoring.yaml config --images | grep prom/prometheus)
+          docker run --rm --entrypoint promtool -v "$PWD/monitoring:/m:ro" "$image" check config /m/prometheus.yaml
+      - name: Validate Grafana provisioning JSON
+        run: python -c "import json,glob; [json.load(open(f)) for f in glob.glob('monitoring/grafana/dashboards/*.json')]"
+      - name: Start pinned Qdrant and wait for its health check
+        run: docker compose up -d --wait --wait-timeout 120 qdrant readiness
+      - name: Qdrant readiness smoke test
+        run: curl --fail --silent --show-error http://127.0.0.1:6333/readyz
+      - name: Stop CI containers
+        if: always()
+        run: docker compose down -v
+
+  secrets:
+    name: Secret scan (full history)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        run: >
+          docker run --rm -v "$PWD:/repo"
+          -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo
+          ${{ env.GITLEAKS_IMAGE }}
+          detect --source /repo --config /repo/.gitleaks.toml --redact --no-banner

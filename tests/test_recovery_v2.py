@@ -69,6 +69,7 @@ def test_scientific_design_unchanged():
     assert provenance()['pipeline_fingerprint']==json.loads((ROOT/'reports/phase7_validation.json').read_bytes())['provenance']['pipeline_fingerprint']
 
 
+@pytest.mark.requires_data
 def test_new_namespace_stable_assignment_and_no_ground_truth():
     questions=[dict(question_id=f'fixture-{i:04d}',question=f'Fixture {i}?',answer='unused',
         type='bridge'if i<3196 else'comparison',supporting_facts=[])for i in range(4000)]

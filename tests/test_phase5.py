@@ -69,6 +69,7 @@ def test_freeze_fingerprints_configuration_and_evaluator_components():
         assert digest(changed) != original
 
 
+@pytest.mark.requires_data
 def test_input_verification_never_opens_candidate_questions(monkeypatch):
     original = Path.read_bytes
 
@@ -82,6 +83,7 @@ def test_input_verification_never_opens_candidate_questions(monkeypatch):
     assert 'pilot.json' in observed['checked_sha256']
 
 
+@pytest.mark.requires_data
 def test_configuration_freeze_rejects_changes_to_approved_pipelines(monkeypatch):
     import pilot_support as support
     from classic_rag import read
@@ -92,6 +94,7 @@ def test_configuration_freeze_rejects_changes_to_approved_pipelines(monkeypatch)
         support.make_freeze(e['llm'], e['retrieval'], config)
 
 
+@pytest.mark.requires_data
 def test_freeze_accepts_approved_windows_checkout_with_git_lf_normalization():
     from classic_rag import read
     from pilot_support import make_freeze

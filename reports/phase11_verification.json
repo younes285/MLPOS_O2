@@ -1,0 +1,24 @@
+{
+  "phase": 11,
+  "historical_artifacts_verified": 6528,
+  "frozen_execution_sources": 9,
+  "shared_closure_sources": 27,
+  "frozen_pipeline_sources": 14,
+  "approved_design_unchanged": true,
+  "statistical_analysis_plan_unchanged": true,
+  "dataset_fingerprint": "5fcc49d07a213596f311580941b2ade0889c1af7ac9e641be2ec695bad9f3843",
+  "dataset_and_embedding_files_verified": [
+    "chunks.json",
+    "corpus.json",
+    "development.json",
+    "embeddings.npy",
+    "manifest.json",
+    "pilot.json",
+    "raw_sha256"
+  ],
+  "ollama_model_digest_matches": true,
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "inference_performed": false,
+  "historical_evidence_modified": false
+}

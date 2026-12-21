@@ -11,7 +11,66 @@ final sample at 4,000 questions; Phase 8 version 2 has completed that full exper
 The paired development comparison is separate from the later randomized A/B experiment.
 Phase 7 adds validated local API serving, sticky assignment and persistent answer caching.
 Phase 7 is published. Phase 8 execution and descriptive evaluation are complete;
-Phase 9 adds descriptive final analysis and mandatory monitoring; publication awaits verification and approval.
+Phase 9 adds descriptive final analysis and mandatory monitoring. Phases 8 and 9 are
+published (`0602912`, `a270ab1`). Phase 11 adds CI, reproducibility and reliability checks.
+
+## CI/CD, reproducibility and operations (Phase 11)
+
+Evidence: [Phase 11 verification report](reports/phase11_verification.md).
+
+**CI** ([.github/workflows/ci.yml](.github/workflows/ci.yml), on push to `main`, pull requests
+and manual dispatch). Four independent jobs; any failure fails the run:
+
+| Job | Checks |
+| --- | --- |
+| Lockfile and lint | `uv lock --check`; ruff correctness rules ([ruff.toml](ruff.toml)) |
+| Unit and mocked integration tests | `uv sync --locked`; `pytest -m "not requires_data"`; JUnit artifact |
+| Compose validation and container smoke test | `compose config`, missing-password refusal, `promtool check config`, dashboard JSON, pinned Qdrant health |
+| Secret scan | gitleaks over full history with [.gitleaks.toml](.gitleaks.toml) |
+
+CI never restores DVC data, downloads models or calls an LLM. Tests marked `requires_data`
+(DVC-restored data) are deselected there, and real Ollama/Qdrant tests report as skipped
+unless `O2_INTEGRATION=1`. Run both locally. There is no image publishing or deployment:
+the project uses pinned upstream images only.
+
+**Reproduce** (Windows PowerShell; see the Phase 1 section for workspace-local caches):
+
+```powershell
+uv sync --locked                      # Python 3.11 and locked dependencies
+uv run --locked dvc pull --remote dagshub   # needs DagsHub credentials in .dvc/config.local
+docker compose up -d qdrant           # 127.0.0.1:6333, named volume qdrant_storage
+ollama pull qwen2.5:3b-instruct-q4_K_M  # frozen digest 357c53fb659c...
+$env:PYTHONPATH = 'src'
+uv run --locked python scripts/verify_phase11.py   # artifact, frozen-source, fingerprint checks
+```
+
+Frozen inputs: dataset fingerprint `5fcc49d0...` (`reports/dataset_summary.json`), embedding
+manifest (`artifacts/retrieval/manifest.json`), model digest (`configs/ab_experiment.yaml`),
+versioned prompts (`configs/prompts/*_v1.json`), seed 42 and assignment salts in `configs/`.
+
+**Tests**
+
+```powershell
+uv run --locked pytest -m "not requires_data" -rs   # CI-equivalent, no data needed
+$env:O2_INTEGRATION = '1'; uv run --locked pytest -q -rs   # full suite: Qdrant + Ollama running
+```
+
+**Services and health.** The API runs on the host. `scripts/serve.py` is the Phase 7 service
+on port 8000; `scripts/serve_v2.py` is the final capped runtime on port 8001, which monitoring
+probes. Health: API `/health` and `/ready`, Qdrant `http://127.0.0.1:6333/readyz`, Ollama
+`http://127.0.0.1:11434/api/version`, exporter `http://127.0.0.1:9108/health`, Prometheus
+`http://127.0.0.1:9090/-/ready`, Grafana `http://127.0.0.1:3000/api/health`. All ports bind to
+127.0.0.1. Stop with `docker compose -f compose.yaml -f compose.monitoring.yaml stop` (keeps volumes).
+
+**Troubleshooting**
+
+- *Git "dubious ownership"*: `git config --global --add safe.directory <repo path>`.
+- *Frozen hash mismatch after checkout*: three frozen files are checked out with CRLF by
+  `.gitattributes`. Re-checkout them; do not edit or renormalize them.
+- *Grafana fails to start*: set `$env:O2_GRAFANA_ADMIN_PASSWORD` to a temporary value first.
+- *pytest `PermissionError` in temp directories on Windows*: add `--basetemp <writable dir>`.
+- *`api` shows 0 in Grafana*: expected while the API is stopped; start `scripts/serve_v2.py`.
+- *DVC authentication errors*: credentials belong only in ignored `.dvc/config.local`.
 
 ## Phase 8 completed experiment
 
@@ -563,6 +622,5 @@ uv run --locked python scripts/final_analysis.py
 # Open http://127.0.0.1:3000/d/o2-final or http://127.0.0.1:9090
 ```
 
-Phase 8 synchronization/publication is tracked separately; no publication is
-claimed before cloud verification and remote HEAD confirmation. Phase 8 and 9
-commits require explicit approval and remain separate.
+Phases 8 and 9 were published as separate commits after DagsHub cloud verification
+(`reports/phase8_versioning.json`); local and remote HEADs matched.
