@@ -3,16 +3,40 @@
 Official GitHub repository: [younes285/MLPOS_O2](https://github.com/younes285/MLPOS_O2).
 The local project directory and Python package retain the name `rag-ab-testing-mlops`.
 
-University project O2 compares Classic RAG and Agentic RAG using HotpotQA.
-Phase 1 data preparation, Phase 1.1 remote verification, Phase 2 retrieval
-infrastructure/evaluation, Classic RAG (Phase 3), Agentic RAG (Phase 4), and offline
-pilot evaluation with MLflow tracking (Phase 5) are implemented. Phase 6 fixed the
-final sample at 4,000 questions; Phase 8 version 2 has completed that full experiment.
-The paired development comparison is separate from the later randomized A/B experiment.
-Phase 7 adds validated local API serving, sticky assignment and persistent answer caching.
-Phase 7 is published. Phase 8 execution and descriptive evaluation are complete;
-Phase 9 adds descriptive final analysis and mandatory monitoring. Phases 8 and 9 are
-published (`0602912`, `a270ab1`). Phase 11 adds CI, reproducibility and reliability checks.
+University project O2: an A/B test of Classic RAG (A, one retrieval and one generation)
+against Agentic RAG (B, a bounded search-tool agent) on HotpotQA multi-hop questions, with
+the full MLOps lifecycle: DVC/DagsHub, MLflow, a FastAPI router with sticky randomization,
+Prometheus/Grafana, Docker Compose and GitHub Actions.
+
+**Outcome.** Across 4,000 randomized questions, B resolved 40.98% against A's 41.70%
+(−0.72 pp), with 3.14× the tokens and 2.57× the p95 latency. **Classic RAG stays the default.**
+The results are descriptive only, because the first run aborted on memory; the
+pre-registered tests are reported as exploratory numbers.
+
+| Start here | |
+| --- | --- |
+| [Final report](reports/final_report.md) | architecture diagrams, design, results, limitations |
+| [Final decision](reports/final_decision.md) | decision rule, guardrails, exploratory tests |
+| [Demo runbook](docs/demo_runbook.md) | timed 10-minute live demo with fallbacks |
+| [Defence Q&A](docs/defence_qa.md) | 20 technical questions |
+| [Requirements checklist](docs/requirements_compliance.md) | official roadmap mapped to evidence |
+| [Evidence](docs/evidence/) | Grafana, Prometheus, MLflow and GitHub Actions screenshots; rehearsal log |
+
+```mermaid
+flowchart LR
+    client[Client] --> router[FastAPI router<br/>sticky sha256 assignment]
+    router -->|A| classic[Classic RAG]
+    router -->|B| agentic[Agentic RAG]
+    classic & agentic --> retr[Hybrid retriever<br/>BM25 + BGE, RRF, K=8] --> qdrant[(Qdrant)]
+    classic & agentic --> llm[Ollama qwen2.5 3B]
+    router --> store[(SQLite cache and exposures)]
+    exporter[Exporter] --> prom[Prometheus] --> grafana[Grafana]
+```
+
+Phase history: data (1), retrieval (2), Classic RAG (3), Agentic RAG (4), offline evaluation
+with MLflow (5), experiment design (6), serving (7), the 4,000-question experiment (8),
+analysis and monitoring (9), statistics (10), CI/CD (11) and final documentation (12).
+Sections below are ordered newest first.
 
 ## CI/CD, reproducibility and operations (Phase 11)
 
@@ -42,6 +66,7 @@ docker compose up -d qdrant           # 127.0.0.1:6333, named volume qdrant_stor
 ollama pull qwen2.5:3b-instruct-q4_K_M  # frozen digest 357c53fb659c...
 $env:PYTHONPATH = 'src'
 uv run --locked python scripts/verify_phase11.py   # artifact, frozen-source, fingerprint checks
+uv run --locked python scripts/exploratory_statistics.py   # pre-registered tests, exploratory only
 ```
 
 Frozen inputs: dataset fingerprint `5fcc49d0...` (`reports/dataset_summary.json`), embedding

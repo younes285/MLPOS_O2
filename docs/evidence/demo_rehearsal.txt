@@ -1,0 +1,88 @@
+# Timed demo rehearsal, 2026-12-21T00:40:41Z, commit 0c997f2
+# Genuine command output. Router started with a fresh demo database; model preloaded without generation.
+# Timings: router startup 15.8 s, model preload 8.8 s, health 0.6 s, compare (live) 7.8 s, router 1.2 s, results 0.4 s, compare --offline 0.4 s
+# dvc status: 2 s 'Data and pipelines are up to date.'; dvc status --cloud --remote dagshub: 3 s 'Cache and remote dagshub are in sync.'
+
+$ python scripts/demo.py health
+OK   API router :8001 /ready      ready
+OK   Qdrant :6333                 39449 points, green
+OK   Ollama :11434                qwen2.5:3b-instruct-q4_K_M digest matches frozen
+OK   Metrics exporter :9108       ok
+OK   Prometheus :9090 targets     o2=up
+OK   Grafana :3000                database ok
+OK   MLflow UI :5000              ok
+All services healthy
+
+$ python scripts/demo.py compare
+Question (comparison, development split): Which Walt Disney film was produced first, The Apple Dumpling Gang or Something Wicked This Way Comes?
+Gold answer: The Apple Dumpling Gang
+
+== A  Classic RAG  (router assigned demo-user-0; live inference)
+answer: 'The Apple Dumpling Gang'   status: answered
+retrieval calls: 1   LLM calls: 1   tokens: 1376   latency: 5.11 s
+  context D1: Something Wicked This Way Comes (film)
+  context D2: The Apple Dumpling Gang (film)
+  context D3: The Apple Dumpling Gang Rides Again
+
+== B  Agentic RAG  (router assigned demo-user-1; live inference)
+answer: 'Something Wicked This Way Comes'   status: answered
+retrieval calls: 1   LLM calls: 3   tokens: 3441   latency: 1.78 s
+  context D1: Something Wicked This Way Comes (film)
+  context D2: The Apple Dumpling Gang (film)
+  context D3: The Apple Dumpling Gang Rides Again
+  step 1: search query='Which Walt Disney film was produced first, The Apple Dumpling Gang or Something Wicked This Way Comes?' -> 8 new docs
+  step 2: search query='Which Walt Disney film was produced first, The Apple Dumpling Gang or Something Wicked This Way Comes?'  [rejected by guard: repeated_query]
+  step 3: final_answer
+
+$ python scripts/demo.py router
+Experiment o2_rag_ab_v2: variant = hash(user_id, salt) -> sticky, no state needed
+
+user=alice  -> variant A   cache_hit=True   latency 7 ms
+user=alice  -> variant A   cache_hit=True   latency 7 ms
+user=alice  -> variant A   cache_hit=True   latency 8 ms
+user=bob    -> variant B   cache_hit=True   latency 8 ms
+user=carol  -> variant A   cache_hit=True   latency 8 ms
+user=dave   -> variant A   cache_hit=True   latency 10 ms
+
+Allocation of 10,000 synthetic user IDs (hash only, no requests): A=5073 B=4927
+Final experiment allocation (historical): A=2,072 B=1,928; SRM p=0.023 > 0.001, no anomaly
+
+$ python scripts/demo.py results
+HISTORICAL 4,000-question experiment (frozen, not live)
+
+metric                     A Classic   B Agentic
+questions                      2,072       1,928
+resolution %                   41.70       40.98
+exact match %                  37.84       37.29
+mean F1                       0.4838      0.4805
+mean latency s                 1.098       2.267
+p95 latency s                  1.410       3.625
+mean tokens                    1,400       4,394
+error rate %                    0.00        0.00
+
+B - A resolution: -0.72 pp; exploratory z-test p=0.64, 95% CI [-3.77, +2.33] pp (needed: >= +5 pp)
+B/A latency 2.06x mean, 2.57x p95; tokens 3.14x
+Decision: Keep_A (EXPLORATORY_NOT_CONFIRMATORY: descriptive-only after the original RAM abort)
+
+$ python scripts/demo.py compare --offline
+Question (comparison, development split): Which Walt Disney film was produced first, The Apple Dumpling Gang or Something Wicked This Way Comes?
+Gold answer: The Apple Dumpling Gang
+RECORDED Phase 4 development outputs (not live inference)
+
+== A  Classic RAG (recorded)
+answer: 'The Apple Dumpling Gang'   status: answered
+retrieval calls: 1   LLM calls: 1   tokens: 1376   latency: 1.09 s
+  context D1: Something Wicked This Way Comes (film)
+  context D2: The Apple Dumpling Gang (film)
+  context D3: The Apple Dumpling Gang Rides Again
+
+== B  Agentic RAG (recorded)
+answer: 'The Apple Dumpling Gang'   status: answered
+retrieval calls: 2   LLM calls: 4   tokens: 5830   latency: 2.67 s
+  context D1: The Apple Dumpling Gang (film)
+  context D3: Something Wicked This Way Comes (Ugly Betty)
+  context D2: Something Wicked This Way Comes (film)
+  step 1: search query='Walt Disney films production order The Apple Dumpling Gang Something Wicked This Way Comes' -> 8 new docs
+  step 2: search query='production order of The Apple Dumpling Gang Something Wicked This Way Comes' -> 3 new docs
+  step 3: search query='production order of The Apple Dumpling Gang Something Wicked This Way Comes'  [rejected by guard: repeated_query]
+  step 4: final_answer

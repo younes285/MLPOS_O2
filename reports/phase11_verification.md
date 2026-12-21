@@ -72,7 +72,7 @@ No new reliability tests were needed.
 
 ## Limitations
 
-- Remote GitHub Actions results are not verified until the changes are pushed.
+- Remote CI was verified after publication: run 50700332405 on `0c997f2` passed all 4 jobs.
 - The Linux CI install resolves CUDA torch wheels from the frozen lock (multi-GB download).
 - Style lint is not enforced, to avoid editing hash-frozen sources.
 - Real Ollama/Qdrant integration tests run only locally.
